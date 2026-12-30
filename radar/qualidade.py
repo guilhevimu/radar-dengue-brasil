@@ -31,7 +31,7 @@ def verificar() -> pd.DataFrame:
     cod = m.adm_1_name.map(lambda n: UFS[n][1]); inc = int((cod != m.ibge // 100_000).sum())
     exige("Q06", "Código do IBGE coerente com o estado", inc == 0, f"{inc} divergentes", "Dois primeiros dígitos do código contra o nome do estado")
     sem_pop = m[~m.ibge.isin(pop.ibge)]; prop = sem_pop.casos.sum() / m.casos.sum()
-    exige("Q07", "Município encontrado na base de população", prop < 0.001, f"{sem_pop.ibge.nunique()} sem par", f"Representam {prop:.4%} dos casos")
+    exige("Q07", "Município encontrado na base de população", prop < 0.001, f"{sem_pop.ibge.nunique()} sem par", f"{int(sem_pop.casos.sum())} casos ficariam sem denominador")
 
     us = pd.read_csv(MARTS / "uf_semana.csv"); br = pd.read_csv(MARTS / "brasil_semana.csv")
     es = m[(m.uf == "ES")]

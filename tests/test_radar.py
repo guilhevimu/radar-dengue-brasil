@@ -74,6 +74,8 @@ def test_espirito_santo_fica_sem_dado_e_nao_zero():
 def test_totais_do_painel_batem_com_o_mart():
     us, ua = pd.read_csv(MARTS / "uf_semana.csv"), pd.read_csv(MARTS / "uf_ano.csv")
     assert us.casos.sum() == ua.casos.sum()
+    a = us.groupby(["uf", "ano"]).casos.sum(min_count=1); b = ua.set_index(["uf", "ano"]).casos
+    assert (a.dropna() == b.dropna()).all() and int(b["SP", 2024]) == 2_179_498
 
 
 def test_contratos_sem_falha():

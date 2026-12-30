@@ -1,0 +1,27 @@
+name: auditoria
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      completo:
+        description: Refazer tudo a partir das fontes
+        type: boolean
+        default: false
+permissions:
+  contents: read
+jobs:
+  conferir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - if: ${{ inputs.completo }}
+        run: python -m radar tudo && git diff --stat
+      - run: python -m radar verificar
+      - run: python -m pytest -q

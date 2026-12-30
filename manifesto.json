@@ -1,0 +1,249 @@
+{
+ "fontes": {
+  "opendengue_espacial": {
+   "repositorio": "OpenDengue/master-repo",
+   "commit": "86c2dbc23c152cc6f9adffde416686ea59dbf699",
+   "caminho": "data/releases/V1.4/Spatial_extract_V1_4.zip",
+   "sha256": "f6cfd286529680efe17bdef4beb67dc0cce0ca698368f96c35656c1d4083dbb3"
+  },
+  "opendengue_temporal": {
+   "repositorio": "OpenDengue/master-repo",
+   "commit": "86c2dbc23c152cc6f9adffde416686ea59dbf699",
+   "caminho": "data/releases/V1.4/Temporal_extract_V1_4.zip",
+   "sha256": "4849a7e7256a5d021dc38e89b60cc2a2e4af02786bbf8f0e7045dd831feca32f"
+  },
+  "populacao": {
+   "repositorio": "turicas/covid19-br",
+   "commit": "b5dfeb19a80c8e0b58781e995e921c1ee4a7f55a",
+   "caminho": "covid19br/data/populacao-por-municipio-2020.csv",
+   "sha256": "cb816411c32f913a46f9a26510dbfc86c62e426ba667263c4eea6781878adb80"
+  },
+  "malha": {
+   "repositorio": "giuliano-macedo/geodata-br-states",
+   "commit": "32d7169859c5dad3bd7ae4f2710733b96b02d40f",
+   "caminho": "geojson/br_states.json",
+   "sha256": "c35d7aa0a629cf0a45922fc10b8b9e5518abf14243a2d4a2e3f8a85a7585e65c"
+  }
+ },
+ "codigo": {
+  "radar/__init__.py": "c95bbdd1d7f248e6348ddcb269ad92cccccea6aff32867d3d8827eebd0a8802d",
+  "radar/__main__.py": "eff8804a8fef0193536bd511b2e429f6018927f3a13454f81d5df4a553c94918",
+  "radar/alerta.py": "cba9abc1e9d8bd50702954ea5de1e7a12ba3b50aa0674e11668ac4a68213706f",
+  "radar/avaliacao.py": "aaf1e71e1fefee460461f4f13665431a8b017cd58424b24a14597e1f716c9b21",
+  "radar/baixar.py": "b24fe32601745ed8bafb8149f8c89be307937eb9b1dfbc434e1e756910cbb7b9",
+  "radar/base.py": "2b1a722cbcf391000910d315252e033e156bca1176f7eba60aea879141366592",
+  "radar/manifesto.py": "090aeff9fa5f5447646fbdee3bf33256ab201127c0e4f7b460b5dab64842a8cb",
+  "radar/previsao.py": "56ece53d2de7c3607345bc6ab72461fe847255c09df41f8dcb268e7095a57b3c",
+  "radar/publicar.py": "921fa611f2f4a7386c5163e1517f520ea1c53b72102cd51ed97e47b93ba39784",
+  "radar/qualidade.py": "675de66cb30ff1120e77b16d64d73e8455f21e46b198efd45d045c1ea8c34d07",
+  "radar/sensibilidade.py": "d17d0032afbf56d4b52224e54f73ad7bbbe0fd2952505bd6d3bb1e42491eebc7",
+  "radar/tratar.py": "6cbedfefb389b087cf608c7a1ab5825e9c463bd5920acd8da7d7bdee5d9c9bfb"
+ },
+ "ambiente": {
+  "python": "3.13.18",
+  "numpy": "2.5.3",
+  "pandas": "3.0.5",
+  "scipy": "1.18.1",
+  "scikit-learn": "1.9.1"
+ },
+ "arquivos": {
+  "dados/marts/uf_semana.csv": {
+   "etapa": "radar/tratar.py",
+   "entradas": [
+    "opendengue_espacial",
+    "opendengue_temporal",
+    "populacao"
+   ],
+   "bytes": 643451,
+   "sha256": "2f05f5042b5af7469de9ba77e45d2864bdd2a9f04a24e88dbc6c2ef4ba0b94a8"
+  },
+  "dados/marts/uf_ano.csv": {
+   "etapa": "radar/tratar.py",
+   "entradas": [
+    "opendengue_espacial",
+    "opendengue_temporal",
+    "populacao"
+   ],
+   "bytes": 8741,
+   "sha256": "ab57f3a5245bf0e5ae1002d5181602698a2cd721b65b77a339fc641e891ad53d"
+  },
+  "dados/marts/municipio_ano_top.csv": {
+   "etapa": "radar/tratar.py",
+   "entradas": [
+    "opendengue_espacial",
+    "opendengue_temporal",
+    "populacao"
+   ],
+   "bytes": 90399,
+   "sha256": "f662413a8f71d82e12fbe108d0ff78380f9141d51e4cdf8cf6dcc6c202efa334"
+  },
+  "dados/marts/brasil_semana.csv": {
+   "etapa": "radar/tratar.py",
+   "entradas": [
+    "opendengue_espacial",
+    "opendengue_temporal",
+    "populacao"
+   ],
+   "bytes": 18699,
+   "sha256": "584e9e8fdb7dfd2e7a8e9a33574129cbb4d0711fa51b43f311f0591c1df1795c"
+  },
+  "dados/marts/limite_endemico.csv": {
+   "etapa": "radar/alerta.py",
+   "entradas": [
+    "dados/marts/uf_semana.csv"
+   ],
+   "bytes": 401176,
+   "sha256": "a8e947f5ac9a6e56c32984c04ebec106f2331ed20368245ec2a7fb7649797833"
+  },
+  "dados/auditoria/qualidade.csv": {
+   "etapa": "radar/qualidade.py",
+   "entradas": [
+    "opendengue_espacial",
+    "opendengue_temporal",
+    "populacao"
+   ],
+   "bytes": 1613,
+   "sha256": "91745dbed405fa28a3f1720f11fd48bc69f6dbee996e5f50a1e5cebb4eda4701"
+  },
+  "dados/auditoria/resultado_desenvolvimento.csv": {
+   "etapa": "radar/previsao.py",
+   "entradas": [
+    "dados/marts/uf_semana.csv"
+   ],
+   "bytes": 436,
+   "sha256": "ad6eaf7c721009d6d12f12524cf2adc4d3b71779c29b2a6af5499c48a5e98753"
+  },
+  "dados/auditoria/resultado_desenvolvimento_horizonte.csv": {
+   "etapa": "radar/previsao.py",
+   "entradas": [
+    "dados/marts/uf_semana.csv"
+   ],
+   "bytes": 2245,
+   "sha256": "0b845c6004db29bd0d29b178625ca9bcf157c67b2b15e89f79847cdbbdd02e29"
+  },
+  "dados/auditoria/resultado_teste.csv": {
+   "etapa": "radar/previsao.py",
+   "entradas": [
+    "dados/marts/uf_semana.csv"
+   ],
+   "bytes": 436,
+   "sha256": "a4fd3b9409c9eef42a077bf60fb639318636cd22ee4943d2cf1d88b200d86f7d"
+  },
+  "dados/auditoria/resultado_teste_horizonte.csv": {
+   "etapa": "radar/previsao.py",
+   "entradas": [
+    "dados/marts/uf_semana.csv"
+   ],
+   "bytes": 2249,
+   "sha256": "b4c9a1e35a51565c6fa2260ab9cbcba423e8c1815bb74a6e9118c5058df11d30"
+  },
+  "dados/auditoria/alerta_desenvolvimento.csv": {
+   "etapa": "radar/alerta.py",
+   "entradas": [
+    "dados/marts/uf_semana.csv",
+    "dados/marts/limite_endemico.csv"
+   ],
+   "bytes": 525,
+   "sha256": "28c4306ad0752f050cb80ef45e65e6281ad0ad3a42a2750a0c9d58fd783d8810"
+  },
+  "dados/auditoria/decisao_desenvolvimento.csv": {
+   "etapa": "radar/alerta.py",
+   "entradas": [
+    "dados/marts/uf_semana.csv",
+    "dados/marts/limite_endemico.csv"
+   ],
+   "bytes": 600,
+   "sha256": "bce0e30c35364b7394ac9854d3c6f30bf33b73905fa186dca89ff557b8967076"
+  },
+  "dados/auditoria/calibracao_desenvolvimento.csv": {
+   "etapa": "radar/alerta.py",
+   "entradas": [
+    "dados/marts/uf_semana.csv",
+    "dados/marts/limite_endemico.csv"
+   ],
+   "bytes": 266,
+   "sha256": "c4b0e2f66b15cd31a8f7df77639e1e93fa1b624f814071842a23061af7925625"
+  },
+  "dados/auditoria/alerta_teste.csv": {
+   "etapa": "radar/alerta.py",
+   "entradas": [
+    "dados/marts/uf_semana.csv",
+    "dados/marts/limite_endemico.csv"
+   ],
+   "bytes": 528,
+   "sha256": "30a3589183c946a1d0df49e89854f6ba7a16b0d909f648a9839af51b936d6458"
+  },
+  "dados/auditoria/decisao_teste.csv": {
+   "etapa": "radar/alerta.py",
+   "entradas": [
+    "dados/marts/uf_semana.csv",
+    "dados/marts/limite_endemico.csv"
+   ],
+   "bytes": 578,
+   "sha256": "47f15cfd16d9aa0bca622455f8fbd8b7b34fa44cf98c55c33391792f98e75cdb"
+  },
+  "dados/auditoria/calibracao_teste.csv": {
+   "etapa": "radar/alerta.py",
+   "entradas": [
+    "dados/marts/uf_semana.csv",
+    "dados/marts/limite_endemico.csv"
+   ],
+   "bytes": 265,
+   "sha256": "d57a5e6cff1b954b892f240043002126d67337554ea09ae5b213c8e7e6c4f30c"
+  },
+  "dados/auditoria/ganho_teste.csv": {
+   "etapa": "radar/avaliacao.py",
+   "entradas": [
+    "dados/marts/uf_semana.csv"
+   ],
+   "bytes": 1556,
+   "sha256": "f9e5ff9ae0720cceedb979c28b2c173833d126e7f5b9c1a4430c3c566bf28a7a"
+  },
+  "dados/auditoria/uf_teste.csv": {
+   "etapa": "radar/avaliacao.py",
+   "entradas": [
+    "dados/marts/uf_semana.csv"
+   ],
+   "bytes": 556,
+   "sha256": "b9f0f306a7f5dfdbb85c3d89df493047e02c8b370fe23e61d39e974ff9477840"
+  },
+  "dados/auditoria/sensibilidade_teste.csv": {
+   "etapa": "radar/sensibilidade.py",
+   "entradas": [
+    "dados/marts/uf_semana.csv"
+   ],
+   "bytes": 286,
+   "sha256": "22b678505d57449457a051293b8ef9609dbad84ae0d8fd2a95466968b625c0df"
+  },
+  "docs/dados/semana.csv": {
+   "etapa": "radar/publicar.py",
+   "entradas": [
+    "dados/marts",
+    "dados/auditoria",
+    "malha"
+   ],
+   "bytes": 489928,
+   "sha256": "f5dd533129b234af4e48054ee299a48c792c9d2c4637bcc4b3b273e9acbfc01b"
+  },
+  "docs/dados/previsao.csv": {
+   "etapa": "radar/publicar.py",
+   "entradas": [
+    "dados/marts",
+    "dados/auditoria",
+    "malha"
+   ],
+   "bytes": 839188,
+   "sha256": "51584e4de2b573483cc3d4c2ae6f1f2b831974084ca010899660ff1457ce48b8"
+  },
+  "docs/dados/painel.json": {
+   "etapa": "radar/publicar.py",
+   "entradas": [
+    "dados/marts",
+    "dados/auditoria",
+    "malha"
+   ],
+   "bytes": 283801,
+   "sha256": "38be9a2009bfecf57c1d0e4424959826a434f99a0f9b24929205ca718beb889f"
+  }
+ }
+}

@@ -47,4 +47,8 @@ def sha256(caminho: Path) -> str:
 def gravar_csv(df, caminho: Path) -> None:
     """CSV com formato fixo, para que a mesma entrada gere o mesmo hash."""
     caminho.parent.mkdir(parents=True, exist_ok=True)
+    df = df.copy()
+    for c in df.select_dtypes("float"):  # contagens saem inteiras: %.6g arredondaria a partir de 1 milhão
+        if (df[c].dropna() % 1 == 0).all():
+            df[c] = df[c].astype("Int64")
     df.to_csv(caminho, index=False, float_format="%.6g", lineterminator="\n")

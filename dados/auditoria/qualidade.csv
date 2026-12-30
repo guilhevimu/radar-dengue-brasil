@@ -5,7 +5,7 @@ Q03,"Contagens inteiras, sem negativo ou vazio",ok,0 inválidos,Coluna dengue_to
 Q04,Semanas de domingo a sábado,ok,0 fora do padrão,Início no domingo e sete dias de duração
 Q05,Calendário semanal sem buracos,ok,574 semanas seguidas,De 29/12/2013 a 28/12/2024
 Q06,Código do IBGE coerente com o estado,ok,0 divergentes,Dois primeiros dígitos do código contra o nome do estado
-Q07,Município encontrado na base de população,ok,0 sem par,Representam 0.0000% dos casos
+Q07,Município encontrado na base de população,ok,0 sem par,0 casos ficariam sem denominador
 Q08,Todos os estados presentes em todo o período,alerta,ES ausente desde 2020,"Base tem 64852 casos do ES em 2019 e 0 depois de 2020. O estado passou a usar sistema próprio; aqui fica sem dado, nunca zero"
 Q09,Total de 2024 próximo do publicado pelo Ministério da Saúde,ok,"-0,7%","6442122 casos aqui contra 6484890 prováveis no painel oficial, até 28/12/2024. A base não inclui o ES"
 Q10,As duas séries nacionais medem a mesma coisa,alerta,63% em 2024,A série nacional conta casos notificados e a municipal conta casos prováveis. Nunca são somadas nem comparadas diretamente
