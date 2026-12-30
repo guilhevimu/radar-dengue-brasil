@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Radar Dengue Brasil</title>
-<meta name="claude:search" content="Painel de monitoramento de dengue e chikungunya em 155 cidades do Brasil, em português. Mostra mapa por nível de alerta, lista de prioridade, série e previsão de quatro semanas de cada cidade, resumo por região e a saúde do próprio sistema: coleta, dados e modelo. Azul e carmim com letra serifada. Também: BI de vigilância epidemiológica, dashboard ao vivo de arboviroses.">
+<meta name="claude:search" content="Painel de monitoramento de dengue e chikungunya em 155 cidades do Brasil, em português. Mostra mapa por nível de alerta, que pode ser reproduzido semana a semana, lista de prioridade, série e previsão de quatro semanas de cada cidade, resumo por região e a saúde do próprio sistema: coleta, dados e modelo. Azul e carmim com letra serifada. Também: BI de vigilância epidemiológica, dashboard ao vivo de arboviroses.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0f1217);--ink:light-dark(#10131a,#eef1f5);--soft:light-dark(#4a5160,#b3bbc8);--line:light-dark(#d5dae2,#2c3440);--s1:light-dark(#1668ad,#338ced);--s2:light-dark(#c9202c,#eb6263);--mut:light-dark(#8b95a5,#7d8796);--mist:light-dark(#e9f1f8,#182230);--blue:#0b4f8a;--n1:#5fbf8b;--n2:#f5cf3d;--n3:#f28a2e;--n4:#d92b36}
@@ -34,6 +34,7 @@ nav{display:flex;flex-wrap:wrap;gap:0 22px;align-items:center;padding-block:10px
 .kpi{display:grid;grid-template-columns:repeat(4,auto);gap:14px 24px;margin-top:24px;justify-content:space-between}.kpi b{display:block;font-size:clamp(24px,2.8vw,34px);line-height:1.15;white-space:nowrap}.kpi span{font-size:14px}
 #mapa .t{fill:#1c649f;stroke:#4d8abd;stroke-width:1}#mapa circle{cursor:pointer;stroke:#062e52;stroke-width:1}#mapa circle.on{stroke:#fff;stroke-width:3}
 .esc{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px;margin-top:6px}
+.fil{display:grid;grid-template-columns:auto 1fr 6.4em;gap:14px;align-items:center;margin-top:10px}.fil button{background:none;border:2px solid #fff;padding:0 14px;cursor:pointer;min-width:8.6em}.fil input{width:100%;height:44px;accent-color:#ff8a90;margin:0}.fil b{text-align:right;font-size:17px}@media(max-width:480px){.fil{grid-template-columns:auto 1fr}.fil b{grid-column:1/-1;text-align:left}}
 .aviso{background:var(--s2);color:#fff;padding:12px max(4vw,16px)}
 @media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}nav b{width:100%}.kpi{grid-template-columns:1fr 1fr;justify-content:stretch}}
 </style>
@@ -46,7 +47,7 @@ nav{display:flex;flex-wrap:wrap;gap:0 22px;align-items:center;padding-block:10px
 <div class="ctl"><label for="doenca">Doença<select id="doenca"><option value="dengue">Dengue</option><option value="chikungunya">Chikungunya</option></select></label><label for="uf">Estado<select id="uf"><option value="">Todos</option></select></label></div>
 <div class="kpi" id="kpi" aria-live="polite"></div>
 </div>
-<div class="box"><svg id="mapa" viewBox="0 0 512 512" role="img" aria-label="Mapa das cidades monitoradas, com cor pelo nível de alerta e tamanho pelos casos"></svg><div class="esc" id="esc"></div><div class="tip" id="mt" hidden></div></div>
+<div class="box"><svg id="mapa" viewBox="0 0 512 512" role="img" aria-label="Mapa das cidades monitoradas, com cor pelo nível de alerta e tamanho pelos casos"></svg><div class="esc" id="esc"></div><div class="fil"><button id="play">Ver a história</button><input type="range" id="sem" min="0" max="103" value="103" aria-label="Semana mostrada no mapa"><b id="qd"></b></div><div class="tip" id="mt" hidden></div></div>
 </div></div></header>
 
 <main>
@@ -101,7 +102,7 @@ const kk=x=>x>=1e6?n1(x/1e6)+' mi':x>=1e4?nf.format(Math.round(x/1e3))+' mil':nf
 const mais=(s,d)=>{const[a,b,c]=s.split('-').map(Number);return new Date(Date.UTC(a,b-1,c+d)).toISOString().slice(0,10)};
 const NV=['','Verde','Amarelo','Laranja','Vermelho'],MES=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'],lv=n=>`<span class="lv" style="--c:var(--n${n})">${NV[n]}</span>`;
 const RAW='https://raw.githubusercontent.com/guilhevimu/radar-dengue-brasil/main/docs/dados/monitor/',LOC='dados/monitor/';
-let base=LOC,J,MAPA,SER={},LIM={},PRV={},doenca='dengue',uf='',cid=null,todas=false;
+let base=LOC,J,MAPA,SER={},LIM={},PRV={},doenca='dengue',uf='',cid=null,todas=false,sem=null,rel=0;const pico={};
 async function pega(f,raiz){const r=await fetch(raiz+f);if(!r.ok)throw Error(f+' '+r.status);return r.text()}
 const csv=t=>{const[h,...l]=t.trim().split('\n'),c=h.split(',');return l.map(x=>{const v=x.split(','),o={};c.forEach((k,i)=>o[k]=v[i]===''?null:isNaN(v[i])?v[i]:+v[i]);return o})};
 const grupo=a=>{const o={};a.forEach(x=>(o[x.ibge]??=[]).push(x));return o};
@@ -116,8 +117,11 @@ function topo(){
  $('h1').textContent=v==null||Math.abs(v)<.05?`${nm} estável ${uf?'em '+on:on}`:`${nm} ${v>0?'subiu':'caiu'} ${pc(Math.abs(v))} em quatro semanas ${uf?'nas cidades monitoradas de '+on:on}`;
  const r=J.rodada;$('sub').textContent=`Situação na semana de ${dt(d[0]?.semana??r.ultima_semana)}, a mais recente na fonte. As últimas semanas são estimativas e podem mudar.`;
  $('kpi').innerHTML=[[kk(a),'casos estimados em 4 semanas'],[vr(v),'contra as 4 anteriores'],[al,`em laranja ou vermelho, de ${d.length}`],[alta,'cidades com alta acima de 20%']].map(k=>`<div><b>${k[0]}</b><span>${k[1]}</span></div>`).join('');
- const m=Math.max(...J.situacao.filter(x=>x.doenca===doenca).map(x=>x.casos4)),K=Math.cos(14*Math.PI/180)*13;
- $('mapa').innerHTML=Object.values(MAPA).map(p=>`<path class="t" d="${p}"/>`).join('')+[...d].sort((x,y)=>x.nivel-y.nivel||y.casos4-x.casos4).map(x=>`<circle cx="${((x.longitude+74.2)*K).toFixed(1)}" cy="${((5.6-x.latitude)*13).toFixed(1)}" r="${(4+15*Math.sqrt(x.casos4/m)).toFixed(1)}" fill="var(--n${x.nivel})" data-i="${x.ibge}" class="${x.ibge===cid?'on':''}"/>`).join('');
+ mapa()}
+function mapa(){
+ const d=lista(),K=Math.cos(14*Math.PI/180)*13,S=SER[doenca],nS=S[d[0].ibge].length,w=Math.min(sem??nS-1,nS-1),atual=w===nS-1,soma=x=>atual?x.casos4:S[x.ibge].slice(Math.max(0,w-3),w+1).reduce((a,r)=>a+(r.casos_est??0),0),m=pico[doenca]??=Math.max(...Object.values(S).map(s=>Math.max(...s.map((_,i)=>s.slice(Math.max(0,i-3),i+1).reduce((a,r)=>a+(r.casos_est??0),0)))));
+ const nv=x=>atual?x.nivel:S[x.ibge][w].nivel;$('sem').max=nS-1;$('sem').value=w;$('qd').textContent=dt(S[d[0].ibge][w].inicio);$('sem').setAttribute('aria-valuetext','semana de '+dt(S[d[0].ibge][w].inicio));
+ $('mapa').innerHTML=Object.values(MAPA).map(p=>`<path class="t" d="${p}"/>`).join('')+[...d].sort((x,y)=>soma(y)-soma(x)).map(x=>`<circle cx="${((x.longitude+74.2)*K).toFixed(1)}" cy="${((5.6-x.latitude)*13).toFixed(1)}" r="${(3+30*Math.sqrt(soma(x)/m)).toFixed(1)}" fill="var(--n${nv(x)})" fill-opacity=".86" data-i="${x.ibge}" class="${x.ibge===cid?'on':''}"/>`).join('');
 }
 function tabela(){
  const d=lista(),v=todas?d:d.slice(0,12);$('thp').hidden=doenca!=='dengue';$('mais').hidden=d.length<=12;$('mais').textContent=todas?'Mostrar menos':`Mostrar as ${d.length}`;
@@ -153,9 +157,11 @@ async function carrega(d){if(!SER[d])SER[d]=grupo(csv(await pega(`serie_${d}.csv
 function escolhas(){$('cid').innerHTML=lista().slice().sort((a,b)=>a.nome.localeCompare(b.nome,'pt')).map(x=>`<option value="${x.ibge}">${E(x.nome)}, ${x.uf}</option>`).join('')}
 function tudo(novo){const d=lista();if(novo||!d.some(x=>x.ibge===cid))cid=d[0].ibge;escolhas();topo();tabela();cidade();regioes()}
 const vai=i=>{cid=+i;topo();tabela();cidade();$('cidade').scrollIntoView()};
-$('doenca').onchange=async e=>{doenca=e.target.value;await carrega(doenca);tudo(true)};$('uf').onchange=e=>{uf=e.target.value;todas=false;tudo(true)};$('cid').onchange=e=>{cid=+e.target.value;topo();tabela();cidade()};
+const para=()=>{clearInterval(rel);rel=0;$('play').textContent='Ver a história'};
+$('doenca').onchange=async e=>{if(rel)para();sem=null;doenca=e.target.value;await carrega(doenca);tudo(true)};$('uf').onchange=e=>{uf=e.target.value;todas=false;tudo(true)};$('cid').onchange=e=>{cid=+e.target.value;topo();tabela();cidade()};
 $('tb').onclick=e=>{const i=e.target.dataset.i;if(i)vai(i)};$('mais').onclick=()=>{todas=!todas;tabela()};
-$('mapa').onclick=e=>{const i=e.target.dataset.i;if(i)vai(i)};$('mapa').onpointermove=e=>{const i=e.target.dataset?.i,t=$('mt');if(!i){t.hidden=true;return}const x=J.situacao.find(s=>s.doenca===doenca&&s.ibge===+i),r=$('mapa').getBoundingClientRect();t.innerHTML=`<b>${E(x.nome)}, ${x.uf}</b><br>${NV[x.nivel]}, ${n0(x.casos4)} casos<br>Variação: ${vr(x.variacao)}`;t.hidden=false;t.style.left=Math.min(r.width-t.offsetWidth,Math.max(0,e.clientX-r.left+12))+'px';t.style.top=(e.clientY-r.top+12)+'px'};$('mapa').onpointerleave=()=>$('mt').hidden=true;
+$('mapa').onclick=e=>{const i=e.target.dataset.i;if(i)vai(i)};$('mapa').onpointermove=e=>{const i=e.target.dataset?.i,t=$('mt');if(!i){t.hidden=true;return}const x=J.situacao.find(s=>s.doenca===doenca&&s.ibge===+i),r=$('mapa').getBoundingClientRect();t.innerHTML=`<b>${E(x.nome)}, ${x.uf}</b><br>Agora: ${NV[x.nivel].toLowerCase()}, ${n0(x.casos4)} casos em 4 semanas<br>Variação: ${vr(x.variacao)}`;t.hidden=false;t.style.left=Math.min(r.width-t.offsetWidth,Math.max(0,e.clientX-r.left+12))+'px';t.style.top=(e.clientY-r.top+12)+'px'};$('mapa').onpointerleave=()=>$('mt').hidden=true;
+$('play').onclick=()=>{if(rel){para();return}const f=+$('sem').max;if(sem==null||sem>=f)sem=0;$('play').textContent='Pausar';rel=setInterval(()=>{if(sem>=+$('sem').max){sem=null;para();mapa();return}sem++;mapa()},170)};$('sem').oninput=e=>{if(rel)para();sem=+e.target.value;mapa()};
 $('esc').innerHTML=[1,2,3,4].map(lv).join('')+'<span>Círculo maior, mais casos</span>';
 (async()=>{try{
  const local=JSON.parse(await pega('atual.json',LOC).catch(()=>'null'));let vivo=null;try{vivo=JSON.parse(await pega('atual.json',RAW))}catch{}
