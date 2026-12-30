@@ -25,6 +25,10 @@ def executar() -> None:
     base = P.loc[ok, ["t", "h", "sigla"]]; a = base.assign(modelo="calibrado", wis=wis(P.loc[ok, [f"calibrado_{k}" for k in Q]].to_numpy(), P.y1[ok].to_numpy()))
     b = base.assign(modelo="sazonal_dura", wis=wis(q[ok], P.y1[ok].to_numpy())); S = pd.concat([a, b])
     p = pd.read_pickle(RAIZ / "dados" / "brutos" / "pontos_teste.pkl"); L = []
+    # Arquivo da régua pública (pacote dengue_br): valor observado e erro de cada referência, linha a linha.
+    ref = pd.DataFrame({"uf": P.sigla[ok], "origem": P.origem[ok], "h": P.h[ok], "observado": np.expm1(P.y1[ok]).round(),
+                        "wis_persistencia": p.loc[p.modelo == "persistencia", "wis"].to_numpy(), "wis_persistencia_sazonal": b.wis.to_numpy(), "wis_radar": a.wis.to_numpy()})
+    gravar_csv(ref.sort_values(["uf", "origem", "h"]), RAIZ / "dados" / "benchmark" / "referencias.csv")
     L.append(("Frente à persistência com passo sazonal", *reducao(S, ref="sazonal_dura")))
     L.append(("Idem, só 4 semanas à frente", *reducao(S[S.h == 4], ref="sazonal_dura")))
     L.append(("Sem as duas últimas semanas da base", *reducao(p[p.t + p.h < K - 2])))

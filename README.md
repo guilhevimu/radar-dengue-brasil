@@ -1,12 +1,73 @@
 # Radar Dengue Brasil
 
-Painel e modelo de previsão da dengue nos estados brasileiros, feitos só com dados públicos e auditáveis do arquivo bruto ao gráfico.
+[English](README.en.md) · [Painel](https://guilhevimu.github.io/radar-dengue-brasil/) · [Dicionário de dados](docs/DADOS.md) · [Como contribuir](CONTRIBUTING.md)
 
-- **Painel:** https://guilhevimu.github.io/radar-dengue-brasil/ (código em `docs/index.html`)
-- **Dados:** 1,9 milhão de registros por município e semana, de 2014 a 2024 (OpenDengue V1.4)
-- **Previsão:** 1 a 8 semanas à frente, por estado, com faixas de incerteza
+Dados semanais de dengue por estado, prontos para uso, e uma régua comum para saber se a sua previsão é boa. Sem cadastro e sem chave de acesso.
 
-## Resultado no teste (2022 a 2024)
+## Para que serve
+
+| Você quer | Use |
+|---|---|
+| Dengue por estado e semana, limpa e com avisos sobre as falhas da fonte | `db.casos("PB")` ou o [CSV direto](https://raw.githubusercontent.com/guilhevimu/radar-dengue-brasil/main/dados/marts/uf_semana.csv) |
+| Saber se um modelo vence regras simples | `db.avaliar(previsao)` |
+| Ensinar previsão com incerteza e avaliação sem vazamento | [`exemplos/primeira_previsao.py`](exemplos/primeira_previsao.py) e o [protocolo](docs/PROTOCOLO.md) |
+| Um limite endêmico por estado, já calculado | coluna `limite` de `db.casos()` |
+
+## Começar
+
+```bash
+pip install git+https://github.com/guilhevimu/radar-dengue-brasil
+```
+
+```python
+import dengue_br as db
+
+casos = db.casos("PB")          # casos, taxa por 100 mil, valor esperado e limite endêmico
+placar = db.avaliar(previsao)   # sua previsão contra três referências, nas mesmas linhas
+```
+
+Em R, sem instalar nada:
+
+```r
+casos <- read.csv("https://raw.githubusercontent.com/guilhevimu/radar-dengue-brasil/main/dados/marts/uf_semana.csv")
+```
+
+## Avaliar a sua previsão
+
+Um CSV com uma linha por quantil:
+
+```
+uf,origem,h,quantil,casos
+PB,2023-01-01,1,0.025,41
+PB,2023-01-01,1,0.1,55
+```
+
+`origem` é o domingo que inicia a última semana conhecida, `h` vai de 1 a 8 semanas à frente e os quantis são 0,025, 0,1, 0,25, 0,5, 0,75, 0,9 e 0,975.
+
+```bash
+python -m dengue_br avaliar previsao.csv
+```
+
+Placar do teste completo, 31.512 previsões de 2022 a 2024. Menor WIS é melhor:
+
+| Método | WIS | Ganho sobre a persistência |
+|---|---|---|
+| Radar | 0,203 | 36% |
+| Persistência sazonal | 0,229 | 28% |
+| Persistência | 0,317 | 0% |
+
+**Use com honestidade.** O teste é público, então dá para ajustar um modelo a ele sem querer. Escolha tudo com dados até 2021, rode o teste uma vez e conte quantas vezes rodou.
+
+## Já existe coisa maior
+
+Este projeto é pequeno de propósito. Se você precisa de mais, vá direto a:
+
+- [Mosqlimate](https://mosqlimate.org) e [InfoDengue](https://info.dengue.mat.br), da Fiocruz e da FGV: dados por município com clima, registro de modelos e um desafio anual de previsão para a temporada inteira
+- [PySUS](https://github.com/AlertaDengue/PySUS) e [microdatasus](https://github.com/rfsaldanha/microdatasus): microdados do DATASUS
+
+O que há aqui de diferente: horizonte curto (1 a 8 semanas), avaliação que roda no seu computador e as falhas da fonte documentadas.
+
+## Resultado do modelo Radar no teste (2022 a 2024)
 
 | Comparação | Redução do erro (WIS) | IC de 95% |
 |---|---|---|
@@ -27,7 +88,7 @@ A faixa de 80% cobriu 79,4% dos valores observados. Em Amazonas, Amapá e Roraim
 | Há vazamento do futuro? | `tests/test_radar.py`: valores futuros são trocados por lixo e nada muda na origem |
 | De onde saiu este arquivo? | `manifesto.json`: etapa, entradas, tamanho e hash de cada saída |
 
-## Refazer
+## Refazer o estudo
 
 ```bash
 pip install -r requirements.txt   # Python 3.13
@@ -42,9 +103,12 @@ Para abrir o painel: `python -m http.server -d docs`.
 
 ```
 config/fontes.json     fontes fixadas por commit e hash
+dengue_br/             pacote instalável: dados e régua
+exemplos/              primeira previsão, para adaptar
 radar/                 baixar, tratar, qualidade, previsao, alerta, avaliacao, sensibilidade, publicar, manifesto
 dados/marts/           tabelas analíticas
 dados/auditoria/       qualidade e métricas
+dados/benchmark/       erro das referências, linha a linha
 docs/                  painel, protocolo e ficha do modelo
 ```
 

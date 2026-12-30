@@ -12,6 +12,7 @@ ETAPAS = [
     ("alerta", "dados/auditoria", ["dados/marts/uf_semana.csv", "dados/marts/limite_endemico.csv"], [f"{a}_{f}.csv" for f in ("desenvolvimento", "teste") for a in ("alerta", "decisao", "calibracao")]),
     ("avaliacao", "dados/auditoria", ["dados/marts/uf_semana.csv"], ["ganho_teste.csv", "uf_teste.csv"]),
     ("sensibilidade", "dados/auditoria", ["dados/marts/uf_semana.csv"], ["sensibilidade_teste.csv"]),
+    ("sensibilidade", "dados/benchmark", ["dados/marts/uf_semana.csv"], ["referencias.csv"]),
     ("publicar", "docs/dados", ["dados/marts", "dados/auditoria", "malha"], ["semana.csv", "previsao.csv", "painel.json"]),
 ]
 
@@ -24,7 +25,7 @@ def montar() -> dict:
             arq[f"{pasta}/{n}"] = {"etapa": f"radar/{etapa}.py", "entradas": entradas, "bytes": p.stat().st_size, "sha256": sha256(p)}
     return {
         "fontes": {k: {"repositorio": f["repositorio"], "commit": f["commit"], "caminho": f["caminho"], "sha256": f["sha256"]} for k, f in FONTES.items()},
-        "codigo": {str(p.relative_to(RAIZ)): sha256(p) for p in sorted((RAIZ / "radar").glob("*.py"))},
+        "codigo": {str(p.relative_to(RAIZ)): sha256(p) for p in sorted([*(RAIZ / "radar").glob("*.py"), *(RAIZ / "dengue_br").glob("*.py")])},
         "ambiente": {"python": platform.python_version(), **{b: version(b) for b in ("numpy", "pandas", "scipy", "scikit-learn")}},
         "arquivos": arq,
     }

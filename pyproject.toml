@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dengue-br"
+version = "1.1.0"
+description = "Dados semanais de dengue por estado do Brasil e régua comum para comparar previsões"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [{name = "Guilherme Vieira Muniz"}]
+dependencies = ["numpy>=1.26", "pandas>=2.1"]
+keywords = ["dengue", "epidemiologia", "previsão", "forecasting", "Brazil", "public health"]
+
+[project.urls]
+"Repositório" = "https://github.com/guilhevimu/radar-dengue-brasil"
+
+[tool.setuptools]
+packages = ["dengue_br"]

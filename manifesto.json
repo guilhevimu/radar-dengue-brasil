@@ -26,17 +26,21 @@
   }
  },
  "codigo": {
+  "dengue_br/__init__.py": "693e448b735dd1976f9890c0ddf6fb1787e3ee2f2b1e9141f93c08c4e25f9861",
+  "dengue_br/__main__.py": "9df1e4734a9e94d92ce35abdf5f993eba6857bb9549398e260d2e28e3c02d93c",
+  "dengue_br/dados.py": "f7ca85302c2b8ee099788a38461ab15adbfe0c10884908535f0ba35397c01bfb",
+  "dengue_br/regua.py": "56cd35b6403ac9efc35cb9a1061c7fe9ad4e7a8d80d3794275296e9446ed53a8",
   "radar/__init__.py": "c95bbdd1d7f248e6348ddcb269ad92cccccea6aff32867d3d8827eebd0a8802d",
   "radar/__main__.py": "eff8804a8fef0193536bd511b2e429f6018927f3a13454f81d5df4a553c94918",
   "radar/alerta.py": "cba9abc1e9d8bd50702954ea5de1e7a12ba3b50aa0674e11668ac4a68213706f",
   "radar/avaliacao.py": "aaf1e71e1fefee460461f4f13665431a8b017cd58424b24a14597e1f716c9b21",
   "radar/baixar.py": "b24fe32601745ed8bafb8149f8c89be307937eb9b1dfbc434e1e756910cbb7b9",
   "radar/base.py": "2b1a722cbcf391000910d315252e033e156bca1176f7eba60aea879141366592",
-  "radar/manifesto.py": "090aeff9fa5f5447646fbdee3bf33256ab201127c0e4f7b460b5dab64842a8cb",
+  "radar/manifesto.py": "b5ab0b7f0a64f67f43943473a26f291f294d9d0cf3d4a6acca67095b3931f1ab",
   "radar/previsao.py": "56ece53d2de7c3607345bc6ab72461fe847255c09df41f8dcb268e7095a57b3c",
   "radar/publicar.py": "921fa611f2f4a7386c5163e1517f520ea1c53b72102cd51ed97e47b93ba39784",
   "radar/qualidade.py": "675de66cb30ff1120e77b16d64d73e8455f21e46b198efd45d045c1ea8c34d07",
-  "radar/sensibilidade.py": "d17d0032afbf56d4b52224e54f73ad7bbbe0fd2952505bd6d3bb1e42491eebc7",
+  "radar/sensibilidade.py": "8f1d6a5a9d34012e71d06facbd84312bef7898b6816478e9348167582c7f5476",
   "radar/tratar.py": "6cbedfefb389b087cf608c7a1ab5825e9c463bd5920acd8da7d7bdee5d9c9bfb"
  },
  "ambiente": {
@@ -214,6 +218,14 @@
    ],
    "bytes": 286,
    "sha256": "22b678505d57449457a051293b8ef9609dbad84ae0d8fd2a95466968b625c0df"
+  },
+  "dados/benchmark/referencias.csv": {
+   "etapa": "radar/sensibilidade.py",
+   "entradas": [
+    "dados/marts/uf_semana.csv"
+   ],
+   "bytes": 1484846,
+   "sha256": "9d0e75820d6155a4fd01741d15d6f4fd790f2f3cb2bc438b29bad9055678553f"
   },
   "docs/dados/semana.csv": {
    "etapa": "radar/publicar.py",

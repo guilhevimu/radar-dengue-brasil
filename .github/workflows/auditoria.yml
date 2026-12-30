@@ -25,3 +25,20 @@ jobs:
         run: python -m radar tudo && git diff --stat
       - run: python -m radar verificar
       - run: python -m pytest -q
+  instalar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      matrix:
+        python: ["3.10", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: pip install .
+      - name: Usar o pacote instalado, fora do repositório
+        working-directory: ${{ runner.temp }}
+        run: |
+          python "$GITHUB_WORKSPACE/exemplos/primeira_previsao.py" previsao.csv
+          python -m dengue_br avaliar previsao.csv

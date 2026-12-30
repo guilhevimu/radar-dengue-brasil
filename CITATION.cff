@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: Se este trabalho foi útil, cite o repositório e também a fonte dos dados, OpenDengue.
+title: Radar Dengue Brasil
+type: software
+version: 1.1.0
+date-released: "2026-12-29"
+authors:
+  - family-names: Vieira Muniz
+    given-names: Guilherme
+repository-code: https://github.com/guilhevimu/radar-dengue-brasil
+license: MIT
+references:
+  - type: article
+    title: A global dataset of publicly available dengue case count data
+    authors:
+      - family-names: Clarke
+        given-names: J
+    journal: Scientific Data
+    volume: 11
+    start: 296
+    year: 2024
+    doi: 10.1038/s41597-024-03120-7
