@@ -1,0 +1,21 @@
+{
+  "fonte": {
+    "nome": "InfoDengue (Fiocruz e FGV)",
+    "url": "https://info.dengue.mat.br/api/alertcity",
+    "inicio": {"dengue": 2016, "chikungunya": 2024, "zika": 2024},
+    "paralelo": 4,
+    "tentativas": 4,
+    "espera_segundos": 3,
+    "tempo_limite_segundos": 90
+  },
+  "painel": {"semanas": 104, "semanas_por_versao": 12},
+  "previsao": {"horizontes": [1, 2, 3, 4], "retroativo_semanas": 78, "semanas_para_consolidar": 8, "minimo_origens": 8},
+  "limites": {
+    "cidades_respondendo_minimo": 0.95,
+    "cidades_respondendo_critico": 0.8,
+    "idade_maxima_dias": 21,
+    "variacao_maxima_consolidado": 0.1,
+    "cobertura_80": [0.65, 0.92],
+    "semanas_sem_atualizar_dias": 9
+  }
+}

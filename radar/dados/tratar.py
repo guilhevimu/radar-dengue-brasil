@@ -4,7 +4,7 @@ import zipfile
 import numpy as np
 import pandas as pd
 from .baixar import caminho
-from ..nucleo.base import BRUTOS, ES_SEM_DADO_DESDE, MARTS, UFS, gravar_csv
+from ..nucleo.base import BRUTOS, ES_SEM_DADO_DESDE, MARTS, UFS, gravar_csv, semana_epidemiologica
 
 COLUNAS = ["adm_1_name", "adm_2_name", "ISO_A0", "IBGE_code", "calendar_start_date", "calendar_end_date",
            "Year", "dengue_total", "case_definition_standardised", "S_res", "T_res", "UUID"]
@@ -23,12 +23,6 @@ def ler_brasil(chave: str) -> pd.DataFrame:
     d["fim"] = pd.to_datetime(d["calendar_end_date"])
     d.to_pickle(cache)
     return d
-
-
-def semana_epidemiologica(inicio: pd.Series) -> tuple[pd.Series, pd.Series]:
-    """Semana de domingo a sábado; pertence ao ano que contém a quarta-feira."""
-    quarta = inicio + pd.Timedelta(days=3)
-    return quarta.dt.year, (quarta.dt.dayofyear - 1) // 7 + 1
 
 
 def municipios() -> pd.DataFrame:

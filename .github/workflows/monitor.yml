@@ -1,0 +1,43 @@
+name: monitor
+# Atualiza o painel ao vivo: terça e sexta às 6h17 de Brasília, ou quando alguém pedir.
+on:
+  schedule:
+    - cron: "17 9 * * 2,5"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["radar/**", "config/monitor.json", "config/cidades.csv", ".github/workflows/monitor.yml"]
+concurrency:
+  group: monitor
+permissions:
+  contents: write
+  issues: write
+jobs:
+  atualizar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: python -m radar monitorar
+      - name: Gravar a rodada
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/dados/monitor
+          git diff --cached --quiet && exit 0
+          git commit -m "Monitor: rodada de $(date -u +%Y-%m-%d)"
+          git pull --rebase origin main && git push origin HEAD:main
+      - name: Abrir aviso se a rodada falhar
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          aberto=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --search "Monitor parado in:title" --json number --jq length)
+          [ "$aberto" = "0" ] && gh issue create --repo "$GITHUB_REPOSITORY" --title "Monitor parado" --body "A rodada falhou: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID. O que fazer está em docs/OPERACAO.md." || true

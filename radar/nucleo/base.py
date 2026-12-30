@@ -2,6 +2,7 @@
 from __future__ import annotations
 import hashlib, json
 from pathlib import Path
+import pandas as pd
 
 RAIZ = Path(__file__).resolve().parents[2]
 BRUTOS = RAIZ / "dados" / "brutos"
@@ -9,6 +10,8 @@ MARTS = RAIZ / "dados" / "marts"
 AUDITORIA = RAIZ / "dados" / "auditoria"
 FONTES = json.loads((RAIZ / "config" / "fontes.json").read_text(encoding="utf8"))
 
+MONITOR = json.loads((RAIZ / "config" / "monitor.json").read_text(encoding="utf8"))
+AO_VIVO = RAIZ / "docs" / "dados" / "monitor"
 MODELO = json.loads((RAIZ / "config" / "modelo.json").read_text(encoding="utf8"))
 
 QUANTIS = tuple(MODELO["quantis"])
@@ -36,6 +39,12 @@ UFS = {  # nome na base: (sigla, código IBGE, nome, região)
     "DISTRITO FEDERAL": ("DF", 53, "Distrito Federal", "Centro-Oeste"),
 }
 SIGLAS = {v[0]: v for v in UFS.values()}
+
+
+def semana_epidemiologica(inicio: pd.Series) -> tuple[pd.Series, pd.Series]:
+    """Semana de domingo a sábado; pertence ao ano que contém a quarta-feira."""
+    quarta = inicio + pd.Timedelta(days=3)
+    return quarta.dt.year, (quarta.dt.dayofyear - 1) // 7 + 1
 
 
 def sha256(caminho: Path) -> str:
