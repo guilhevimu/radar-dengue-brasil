@@ -39,7 +39,7 @@ nav{display:flex;flex-wrap:wrap;gap:0 22px;align-items:center;padding-block:10px
 </style>
 <p class="aviso" id="velho" hidden></p>
 <header class="top"><div class="in">
-<nav aria-label="Páginas"><b>Radar Dengue Brasil</b><a href="index.html" aria-current="page">Agora</a><a href="historico.html">Histórico e prova</a><a href="documentacao.html">Documentação</a><a href="https://github.com/guilhevimu/radar-dengue-brasil">GitHub</a></nav>
+<nav aria-label="Páginas"><b>Radar Dengue Brasil</b><a href="index.html" aria-current="page">Agora</a><a href="historico.html">Histórico</a><a href="documentacao.html">Documentação</a><a href="https://github.com/guilhevimu/radar-dengue-brasil">GitHub</a></nav>
 <div class="hero"><div>
 <h1 id="h1">Dengue e chikungunya nas maiores cidades do Brasil</h1>
 <p class="f" id="sub">Carregando a última rodada.</p>
@@ -96,7 +96,7 @@ nav{display:flex;flex-wrap:wrap;gap:0 22px;align-items:center;padding-block:10px
 <script>
 {
 const $=i=>document.getElementById(i),E=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const nf=new Intl.NumberFormat('pt-BR'),n0=x=>x==null?'sem dado':nf.format(Math.round(x)),n1=(x,d=1)=>x==null?'sem dado':x.toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d}),pc=(x,d=0)=>n1(x*100,d)+'%',vr=x=>x==null?'poucos casos':(x>0?'+':x<0?'−':'')+pc(Math.abs(x));
+const nf=new Intl.NumberFormat('pt-BR'),n0=x=>x==null?'sem dado':nf.format(Math.round(x)),n1=(x,d=1)=>x==null?'sem dado':x.toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d}),pc=(x,d=0)=>n1(x*100,d)+'%',vr=x=>x==null?'poucos casos':Math.abs(x)<.005?'0%':(x>0?'+':x<0?'−':'')+pc(Math.abs(x));
 const kk=x=>x>=1e6?n1(x/1e6)+' mi':x>=1e4?nf.format(Math.round(x/1e3))+' mil':nf.format(Math.round(x)),dt=s=>s.slice(0,10).split('-').reverse().join('/'),dc=s=>dt(s).slice(0,5);
 const mais=(s,d)=>{const[a,b,c]=s.split('-').map(Number);return new Date(Date.UTC(a,b-1,c+d)).toISOString().slice(0,10)};
 const NV=['','Verde','Amarelo','Laranja','Vermelho'],MES=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'],lv=n=>`<span class="lv" style="--c:var(--n${n})">${NV[n]}</span>`;
@@ -124,12 +124,12 @@ function tabela(){
  $('tb').innerHTML=v.map(x=>`<tr class="${x.ibge===cid?'on':''}"><td><button data-i="${x.ibge}">${E(x.nome)}</button> ${x.uf}</td><td>${lv(x.nivel)}</td><td class="r">${n0(x.casos4)}</td><td class="r ${x.variacao>.2?'up':''}">${vr(x.variacao)}</td><td class="r o1">${n1(x.inc4)}</td><td class="r o1">${n1(x.rt,2)}</td>${doenca==='dengue'?`<td class="r o2">${n0(x.previsto4)}</td>`:''}</tr>`).join('');
 }
 function cidade(){
- const x=J.situacao.find(s=>s.doenca===doenca&&s.ibge===cid),s=SER[doenca][cid]??[],L=doenca==='dengue'?Object.fromEntries((LIM[cid]??[]).map(l=>[l.inicio,l])):{},f=doenca==='dengue'?(PRV[cid]??[]).filter(p=>p.metodo==='radar').sort((a,b)=>a.h-b.h):[],n=s.length,ult=s[n-1];
+ const x=J.situacao.find(s=>s.doenca===doenca&&s.ibge===cid),s=(SER[doenca][cid]??[]).slice($('ser').clientWidth<640?-52:-104),L=doenca==='dengue'?Object.fromEntries((LIM[cid]??[]).map(l=>[l.inicio,l])):{},f=doenca==='dengue'?(PRV[cid]??[]).filter(p=>p.metodo==='radar').sort((a,b)=>a.h-b.h):[],n=s.length,ult=s[n-1];
  $('tc').textContent=`${x.nome}, ${x.uf}`;$('cid').value=cid;
  $('lc').innerHTML=`Nível ${NV[x.nivel].toLowerCase()} na semana de ${dt(x.semana)}. ${n0(x.casos4)} casos estimados em quatro semanas${x.variacao==null?'':x.variacao>0?`, alta de ${pc(x.variacao)}`:`, queda de ${pc(-x.variacao)}`}.`;
  $('kc').innerHTML=`<span class="k f" style="--c:color-mix(in srgb,var(--s1) 30%,transparent)">Registrados</span><span class="k" style="--c:var(--s1)">Estimados</span>`+(f.length?`<span class="k d" style="--c:var(--s2)">Limite endêmico</span><span class="k" style="--c:var(--s2)">Previsão, com faixa de 80%</span>`:'');
  const T=s.map((r,i)=>r.inicio),fim=n-1+(f.length?4:0);f.forEach(p=>T.push(mais(ult.inicio,7*p.h)));
- const xt=[];let um=-1;T.forEach((t,i)=>{const m=+t.slice(5,7)-1;if(m!==um){um=m;const w=$('ser').clientWidth;if(m%(w<560?6:3)===0)xt.push([i,MES[m]+(m===0?' '+t.slice(0,4):'')])}});
+ const xt=[];let um=-1;T.forEach((t,i)=>{const m=+t.slice(5,7)-1;if(m!==um){um=m;const w=$('ser').clientWidth;if(m%3===0&&i<T.length-3)xt.push([i,MES[m]+(m===0?' '+t.slice(0,4):'')])}});
  const mx=Math.max(5,...s.map(r=>Math.max(r.casos??0,r.casos_est??0)),...f.map(p=>p['q0.9']))*1.05,q=quadro($('ser'),{h:330,x0:0,x1:fim,y1:mx,xt,rot:`Casos semanais em ${x.nome}`});
  const bw=Math.max(1,(q.X(1)-q.X(0))*.7),lm=T.map((t,i)=>[i,L[t]&&L[t].limite<=mx?L[t].limite:null]);
  q.pinta(s.map((r,i)=>r.casos?`<rect x="${(q.X(i)-bw/2).toFixed(1)}" y="${q.Y(r.casos).toFixed(1)}" width="${bw.toFixed(1)}" height="${(q.Y(0)-q.Y(r.casos)).toFixed(1)}" fill="color-mix(in srgb,var(--s1) 30%,transparent)"/>`:'').join('')+(f.length?area(q,[[n-1,ult.casos_est,ult.casos_est],...f.map(p=>[n-1+p.h,p['q0.1'],p['q0.9']])],'color-mix(in srgb,var(--s2) 22%,transparent)')+lin(q,lm,'var(--s2)','stroke-dasharray="6 4"')+lin(q,[[n-1,ult.casos_est],...f.map(p=>[n-1+p.h,p['q0.5']])],'var(--s2)'):'')+lin(q,s.map((r,i)=>[i,r.casos_est]),'var(--s1)'));
@@ -143,7 +143,7 @@ function regioes(){
  $('rg').innerHTML=Object.entries(R).map(([k,d])=>({k,d,a:d.reduce((s,x)=>s+x.casos4,0),b:d.reduce((s,x)=>s+x.antes4,0)})).sort((x,y)=>y.a-x.a).map(({k,d,a,b})=>{const c=[1,2,3,4].map(n=>d.filter(x=>x.nivel===n).length);return`<div><b>${k}</b><span class="bar" role="img" aria-label="${c.map((q,i)=>q+' '+NV[i+1].toLowerCase()).join(', ')}">${c.map((q,i)=>q?`<i style="flex:${q};--c:var(--n${i+1})"></i>`:'').join('')}</span><span>${kk(a)} casos, ${b>=10?vr(a/b-1):'poucos casos'}</span></div>`}).join('');
 }
 function saude(){
- const q=J.verificacoes,c=k=>q.filter(x=>x.situacao===k).length,al=c('alerta')+c('falha'),ag=c('aguardando');$('ts').textContent=al?`Saúde do sistema: ${al} ${al>1?'pontos pedem':'ponto pede'} atenção`:'Saúde do sistema: tudo dentro do limite';
+ const q=J.verificacoes,c=k=>q.filter(x=>x.situacao===k).length,al=c('alerta')+c('falha'),ag=c('aguardando');$('ts').textContent=al?`Saúde do sistema: ${al} ${al>1?'pontos pedem':'ponto pede'} atenção`:`Saúde do sistema: nenhum alerta${ag?`, ${ag} ${ag>1?'itens aguardam':'item aguarda'} dado`:''}`;
  const o={falha:0,alerta:1,aguardando:2,ok:3};$('ql').innerHTML=[...q].sort((a,b)=>o[a.situacao]-o[b.situacao]).map(x=>`<li><div class="m"><span>${E(x.regra)}</span><span class="st ${x.situacao}">${E(x.medida)}</span></div><p>Limite: ${E(x.limite)}. ${E(x.acao)}.</p></li>`).join('');
  $('lg').innerHTML=[...J.execucoes].reverse().slice(0,8).map(r=>`<tr><td>${new Date(r.rodada).toLocaleString('pt-BR',{timeZone:'America/Sao_Paulo',day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'})}</td><td>${r.consultas-r.falhas} de ${r.consultas}</td><td>${dc(r.ultima_semana)}</td><td>${r.alertas+r.falhas_criticas}</td></tr>`).join('');
  const N={radar:'Radar',persistencia_sazonal:'Último valor e época',persistencia:'Repetir o último valor'},m=Math.max(...J.retroativo.map(r=>r.wis));$('cmp').innerHTML=J.retroativo.map(r=>`<div class="${r.metodo==='radar'?'me':''}"><span>${N[r.metodo]}</span><span><i style="width:${r.wis/m*70}%"></i>${n1(r.wis,3)}</span></div>`).join('');

@@ -61,7 +61,7 @@ def prever(s: pd.DataFrame, cid: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFra
     base = pd.DataFrame(np.expm1(v), index=y.index, columns=y.columns).reindex(y.index.append(futuro))
     longo = base.rename_axis("inicio").reset_index().melt("inicio", var_name="uf", value_name="casos")
     longo["ano"], longo["se"] = semana_epidemiologica(longo.inicio)
-    lim = limite_endemico(longo).rename(columns={"uf": "ibge"})
+    lim = limite_endemico(longo, robusto=True).rename(columns={"uf": "ibge"})
     alvo = lim[lim.inicio == futuro[-1]].set_index("ibge").limite
     f4 = F[(F.metodo == "radar") & (F.h == max(HS))].set_index("ibge")
     p = pd.Series(prob_acima(np.log1p(f4[COLS].to_numpy()), np.log1p(alvo.reindex(f4.index).to_numpy())), index=f4.index)

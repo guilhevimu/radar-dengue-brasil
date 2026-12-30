@@ -64,3 +64,16 @@ def test_saude_ve_doenca_que_parou_de_atualizar():
     s = pd.concat([serie(30), serie(10, doenca="chikungunya")]); retro = pd.DataFrame(dict(metodo=pv.METODOS, n=9, wis=[0.3, 0.4, 0.6], c80=[0.8] * 3))
     q = saude.verificar(s, pd.DataFrame(columns=["ibge", "doenca", "erro"]), 10, s.inicio.max() + pd.Timedelta(days=14), None, retro, pd.DataFrame(columns=["origem"])).set_index("id")
     assert q.situacao["M02"] == "alerta" and "chikungunya" in q.medida["M02"]
+
+
+def test_ganho_compara_com_a_melhor_referencia():
+    g, nome = saude.ganho(pd.Series({"radar": 0.18, "persistencia": 0.20, "persistencia_sazonal": 0.24}))
+    assert g == pytest.approx(0.1) and nome == "repetir o último valor"
+
+
+def test_limite_robusto_resiste_a_semana_sem_registro():
+    from radar.avaliacao.alerta import limite_endemico
+    d = pd.DataFrame([("X", f"{a}-{s:02d}", a, s, 200.0 + 10 * (a % 3)) for a in range(2020, 2026) for s in range(1, 53)], columns=["uf", "inicio", "ano", "se", "casos"])
+    f = d.copy(); f.loc[(f.ano == 2021) & f.se.between(30, 32), "casos"] = 2.0
+    alvo = lambda x, r: limite_endemico(x, robusto=r).query("inicio == '2025-31'").limite.iloc[0]
+    assert alvo(f, False) > 3 * alvo(d, False) and alvo(f, True) == pytest.approx(alvo(d, True), rel=0.15)

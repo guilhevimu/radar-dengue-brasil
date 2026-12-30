@@ -7,6 +7,15 @@ L, P = MONITOR["limites"], MONITOR["previsao"]
 pct = lambda x: f"{x:.1%}".replace(".", ",")
 
 
+NOMES = {"persistencia": "repetir o último valor", "persistencia_sazonal": "último valor e época"}
+
+
+def ganho(w: pd.Series) -> tuple[float, str]:
+    """Redução do erro contra a referência que estiver melhor. Escolher a mais fraca enganaria."""
+    ref = w[list(NOMES)].idxmin()
+    return float(1 - w["radar"] / w[ref]), NOMES[ref]
+
+
 def comparar_consolidado(s: pd.DataFrame, anterior: pd.DataFrame) -> float | None:
     """Quanto mudou, desde a rodada anterior, o total das semanas que já deviam estar estáveis."""
     if anterior.empty:
@@ -50,12 +59,12 @@ def verificar(s, falhas, pedidos: int, hoje: pd.Timestamp, mudou: float | None, 
     m = retro.set_index("metodo")
     c = m.c80["radar"]
     reg("M06", "modelo", "Faixa de 80% no último ano, em simulação", "ok" if a <= c <= b else "alerta", f"cobriu {pct(c)}", f"entre {pct(a)} e {pct(b)}", "Recalibrar ou alargar a janela")
-    g = 1 - m.wis["radar"] / m.wis["persistencia_sazonal"]
-    reg("M07", "modelo", "Vence a regra sazonal, em simulação", "ok" if g > 0 else "alerta", f"erro {pct(abs(g))} {'menor' if g > 0 else 'maior'}", "erro menor", "Se perder, o painel deve preferir a regra simples")
+    g, ref = ganho(m.wis)
+    reg("M07", "modelo", "Vence a melhor regra simples, em simulação", "ok" if g > 0 else "alerta", f"erro {pct(abs(g))} {'menor' if g > 0 else 'maior'}", f"erro menor que o de {ref}", "Se perder, o painel deve preferir a regra simples")
     n = notas.origem.nunique()
     if n < P["minimo_origens"]:
-        reg("M08", "modelo", "Vence a regra sazonal, em previsões registradas", "aguardando", f"{n} de {P['minimo_origens']} semanas avaliadas", "erro menor", "Precisa de tempo: a nota sai oito semanas depois do alvo")
+        reg("M08", "modelo", "Vence a melhor regra simples, em previsões registradas", "aguardando", f"{n} de {P['minimo_origens']} semanas avaliadas", "erro menor", "Precisa de tempo: a nota sai oito semanas depois do alvo")
     else:
-        w = notas.assign(t=notas.wis * notas.n).groupby("metodo")[["t", "n"]].sum(); w = w.t / w.n; g = 1 - w["radar"] / w["persistencia_sazonal"]
-        reg("M08", "modelo", "Vence a regra sazonal, em previsões registradas", "ok" if g > 0 else "alerta", f"erro {pct(abs(g))} {'menor' if g > 0 else 'maior'}", "erro menor", "Se perder, rever o modelo")
+        w = notas.assign(t=notas.wis * notas.n).groupby("metodo")[["t", "n"]].sum(); g, ref = ganho(w.t / w.n)
+        reg("M08", "modelo", "Vence a melhor regra simples, em previsões registradas", "ok" if g > 0 else "alerta", f"erro {pct(abs(g))} {'menor' if g > 0 else 'maior'}", f"erro menor que o de {ref}", "Se perder, rever o modelo")
     return pd.DataFrame(r)

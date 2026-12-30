@@ -12,7 +12,10 @@ MIN_CASOS = PAR["minimo_casos"]
 LIMIARES = np.round(np.arange(0.05, 0.65, 0.05), 2)
 
 
-def limite_endemico(us: pd.DataFrame) -> pd.DataFrame:
+def limite_endemico(us: pd.DataFrame, robusto: bool = False) -> pd.DataFrame:
+    """Teto do esperado para a época. `robusto` troca média e desvio por mediana e desvio absoluto mediano,
+    para que uma semana quase sem registro não infle o limite. O estudo congelado usa a versão original.
+    """
     linhas = []
     for uf, g in us.groupby("uf"):
         y, ano, se = np.log1p(g.casos.to_numpy()), g.ano.to_numpy(), g.se.to_numpy()
@@ -22,6 +25,8 @@ def limite_endemico(us: pd.DataFrame) -> pd.DataFrame:
             if len(np.unique(ano[ok])) < PAR["minimo_anos"]:
                 linhas.append((uf, ini, np.nan, np.nan)); continue
             m, dp = y[ok].mean(), y[ok].std(ddof=1)
+            if robusto:
+                m = np.median(y[ok]); dp = 1.4826 * np.median(np.abs(y[ok] - m))
             linhas.append((uf, ini, np.expm1(m), max(np.expm1(m + PAR["desvios"] * dp), MIN_CASOS)))
     return pd.DataFrame(linhas, columns=["uf", "inicio", "esperado", "limite"])
 

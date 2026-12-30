@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Radar Dengue Brasil</title>
+<title>Radar Dengue: histórico</title>
 <meta name="claude:search" content="Painel de BI, em português, sobre dengue nos estados do Brasil de 2014 a 2024. Tem mapa por incidência, série semanal com limite endêmico, previsão de até oito semanas que pode ser revista semana a semana, desempenho do modelo contra regras simples e trilha de auditoria com commit e hash das fontes. Azul e carmim com letra serifada. Também: dashboard de vigilância epidemiológica, observatório de arboviroses.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&display=swap">
 <style>
@@ -38,7 +38,7 @@ nav{display:flex;flex-wrap:wrap;gap:0 22px;align-items:center;padding-block:10px
 @media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}nav b{width:100%}.kpi{grid-template-columns:1fr 1fr;justify-content:stretch}}
 </style>
 <header class="top"><div class="in">
-<nav aria-label="Seções"><b>Radar Dengue Brasil</b><a href="#estado">Estado</a><a href="#prova">Prova do modelo</a><a href="#auditoria">Auditoria</a><a href="https://github.com/guilhevimu/radar-dengue-brasil">GitHub</a></nav>
+<nav aria-label="Seções"><b>Radar Dengue Brasil</b><a href="index.html">Agora</a><a href="historico.html" aria-current="page">Histórico</a><a href="documentacao.html">Documentação</a><a href="https://github.com/guilhevimu/radar-dengue-brasil">GitHub</a></nav>
 <div class="hero"><div>
 <h1>Dengue nos estados, vista até oito semanas à frente</h1>
 <p class="f" id="achado">Lendo os dados publicados.</p><div id="load" role="progressbar" aria-label="Carregando dados"><i></i></div>
@@ -98,7 +98,7 @@ nav{display:flex;flex-wrap:wrap;gap:0 22px;align-items:center;padding-block:10px
 <style>.lim{margin-top:44px;display:grid;grid-template-columns:1fr 2fr;gap:16px 48px}.lim ul{padding-left:1.1em;display:grid;gap:8px}.rp{overflow-x:auto;background:var(--ink);color:var(--bg);padding:16px;margin:12px 0 0;font:14px/1.6 ui-monospace,Menlo,monospace}@media(max-width:820px){.lim{grid-template-columns:minmax(0,1fr)}}</style>
 <div class="lim"><h3>O que este painel não prova</h3><ul>
 <li>A base é consolidada. Em tempo real os últimos números chegam incompletos, e o desempenho seria pior.</li>
-<li>Os estados vão até 28 de dezembro de 2024. Isto é um estudo retrospectivo, não um alerta em operação.</li>
+<li>Os estados vão até 28 de dezembro de 2024. Isto é um estudo retrospectivo; a situação atual está na página <a href="index.html">Agora</a>.</li>
 <li>O Espírito Santo fica sem dado desde 2020, quando adotou sistema próprio de notificação.</li>
 <li>As taxas usam a população de 2020 em todos os anos.</li>
 <li>Clima, sorotipo e vacinação não entram no modelo.</li></ul>
