@@ -32,7 +32,7 @@ def test_uma_cidade_fora_do_ar_nao_derruba_as_outras(monkeypatch):
         return serie(3, ibge=ibge, doenca=doenca)
     monkeypatch.setattr(infodengue, "buscar", falsa)
     s, f = infodengue.coletar(pd.Timestamp("2026-06-01"))
-    assert len(f) == 3 and set(f.ibge) == {2507507} and s.ibge.nunique() == len(infodengue.cidades()) - 1
+    assert len(f) == len(MONITOR["fonte"]["inicio"]) and set(f.ibge) == {2507507} and s.ibge.nunique() == len(infodengue.cidades()) - 1
 
 
 def test_so_avalia_alvo_consolidado():
@@ -57,3 +57,10 @@ def test_saude_avisa_quando_perde_da_regra_simples():
     s = serie(30); retro = pd.DataFrame(dict(metodo=pv.METODOS, n=9, wis=[0.5, 0.4, 0.6], c80=[0.5, 0.8, 0.8])); f = pd.DataFrame(columns=["ibge", "doenca", "erro"])
     q = saude.verificar(s, f, 10, s.inicio.max() + pd.Timedelta(days=40), 0.3, retro, pd.DataFrame(columns=["origem"])).set_index("id").situacao
     assert q["M01"] == "ok" and (q[["M02", "M05", "M06", "M07"]] == "alerta").all() and q["M08"] == "aguardando"
+
+
+def test_saude_ve_doenca_que_parou_de_atualizar():
+    """Aconteceu de verdade com zika: dengue em dia, a outra doença parada havia quase três anos."""
+    s = pd.concat([serie(30), serie(10, doenca="chikungunya")]); retro = pd.DataFrame(dict(metodo=pv.METODOS, n=9, wis=[0.3, 0.4, 0.6], c80=[0.8] * 3))
+    q = saude.verificar(s, pd.DataFrame(columns=["ibge", "doenca", "erro"]), 10, s.inicio.max() + pd.Timedelta(days=14), None, retro, pd.DataFrame(columns=["origem"])).set_index("id")
+    assert q.situacao["M02"] == "alerta" and "chikungunya" in q.medida["M02"]

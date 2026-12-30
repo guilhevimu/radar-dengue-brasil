@@ -76,5 +76,6 @@ def executar() -> None:
         "fontes": [{"titulo": f["titulo"], "uso": f["uso"], "commit": f["commit"], "sha256": f["sha256"], "citacao": f["citacao"], "repositorio": f["repositorio"],
                     "url": f"https://github.com/{f['repositorio']}/blob/{f['commit']}/{f['caminho']}"} for f in FONTES.values()],
     }
+    (DESTINO / "mapa.json").write_text(json.dumps({k: v["d"] for k, v in J["mapa"].items()}, separators=(",", ":")) + "\n", encoding="utf8")
     (DESTINO / "painel.json").write_text(json.dumps(J, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf8")
-    print({p.name: p.stat().st_size for p in sorted(DESTINO.iterdir())})
+    print({p.name: p.stat().st_size for p in sorted(DESTINO.iterdir()) if p.is_file()})

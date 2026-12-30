@@ -2,7 +2,7 @@
   "fonte": {
     "nome": "InfoDengue (Fiocruz e FGV)",
     "url": "https://info.dengue.mat.br/api/alertcity",
-    "inicio": {"dengue": 2016, "chikungunya": 2024, "zika": 2024},
+    "inicio": {"dengue": 2016, "chikungunya": 2024},
     "paralelo": 4,
     "tentativas": 4,
     "espera_segundos": 3,

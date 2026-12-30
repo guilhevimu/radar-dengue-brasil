@@ -13,7 +13,7 @@ ETAPAS = [
     ("avaliacao/intervalos", "dados/auditoria", ["dados/marts/uf_semana.csv"], ["ganho_teste.csv", "uf_teste.csv"]),
     ("avaliacao/sensibilidade", "dados/auditoria", ["dados/marts/uf_semana.csv"], ["sensibilidade_teste.csv"]),
     ("avaliacao/sensibilidade", "dados/benchmark", ["dados/marts/uf_semana.csv"], ["referencias.csv"]),
-    ("entrega/publicar", "docs/dados", ["dados/marts", "dados/auditoria", "malha"], ["semana.csv", "previsao.csv", "painel.json"]),
+    ("entrega/publicar", "docs/dados", ["dados/marts", "dados/auditoria", "malha"], ["semana.csv", "previsao.csv", "painel.json", "mapa.json"]),
 ]
 
 

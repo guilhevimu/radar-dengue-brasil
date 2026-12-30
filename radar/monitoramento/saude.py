@@ -36,8 +36,8 @@ def verificar(s, falhas, pedidos: int, hoje: pd.Timestamp, mudou: float | None, 
     ok = 1 - len(falhas) / pedidos
     reg("M01", "coleta", "Consultas respondidas", "ok" if ok >= L["cidades_respondendo_minimo"] else "alerta" if ok >= L["cidades_respondendo_critico"] else "falha",
         f"{pedidos - len(falhas)} de {pedidos}", f"mínimo de {pct(L['cidades_respondendo_minimo'])}", "Cidade que falha mantém o dado da rodada anterior")
-    idade = (hoje - s[s.doenca == "dengue"].inicio.max()).days
-    reg("M02", "coleta", "Semana mais recente disponível", "ok" if idade <= L["idade_maxima_dias"] else "alerta", f"começou há {idade} dias", f"máximo de {L['idade_maxima_dias']} dias", "Atraso é da fonte: conferir o site do InfoDengue")
+    idades = (hoje - s.groupby("doenca").inicio.max()).dt.days; pior = idades.idxmax()
+    reg("M02", "coleta", "Semana mais recente disponível", "ok" if idades.max() <= L["idade_maxima_dias"] else "alerta", f"{pior}: começou há {idades.max()} dias", f"máximo de {L['idade_maxima_dias']} dias, em cada doença", "Atraso é da fonte: conferir o site do InfoDengue")
     formato = int(falhas.erro.str.contains("FormatoInesperado").sum()) if len(falhas) else 0
     reg("M03", "dado", "Formato igual ao contrato", "ok" if not formato else "alerta", f"{formato} respostas fora do formato", "nenhuma", "Comparar as colunas com radar/dados/infodengue.py")
     d = s[s.doenca == "dengue"]; ultimas = d.groupby("ibge").inicio.max(); atr = int((ultimas < ultimas.max()).sum())

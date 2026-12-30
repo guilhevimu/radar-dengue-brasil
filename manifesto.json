@@ -28,7 +28,7 @@
  "codigo": {
   "config/fontes.json": "62cb961ede65c6a6879f5ca4252a28b6b9152b754fcd684a654fd4d9e9151e29",
   "config/modelo.json": "e64bd2634fa595d8d78ab8d98e95c2795b301e9185837f6b23e8cef2ec94f45d",
-  "config/monitor.json": "702a1788f79b4a9cb10e247b7168f6510c94b3fc96524491f40372e6aefda7c0",
+  "config/monitor.json": "2507f9ca93e543518a2f96f1ccd837d8bddd4c68d861c8bb49fcb8f9c0ba6498",
   "dengue_br/__init__.py": "693e448b735dd1976f9890c0ddf6fb1787e3ee2f2b1e9141f93c08c4e25f9861",
   "dengue_br/__main__.py": "9df1e4734a9e94d92ce35abdf5f993eba6857bb9549398e260d2e28e3c02d93c",
   "dengue_br/dados.py": "f7ca85302c2b8ee099788a38461ab15adbfe0c10884908535f0ba35397c01bfb",
@@ -48,8 +48,8 @@
   "radar/dados/qualidade.py": "652a01c878a955235a955c8efc877265695ebddc71c4fb4c7570a1e25c5fd6c9",
   "radar/dados/tratar.py": "56c252765d601a66c5a11d3e4b779e8e49b4df9282cbfb4cb71035584a2ebb8c",
   "radar/entrega/__init__.py": "6659e94b2567dd827df2459b848ed1780504812635acfd76999fe917e917223b",
-  "radar/entrega/manifesto.py": "24611d6f0446dc9c505bebe59fe929f0f583efdaffc921b4df01ef37786a8f6c",
-  "radar/entrega/publicar.py": "637195e8db8e6f06ac65134eabccdb37f395da75e7cc8625f9cb7aa7c6639ab2",
+  "radar/entrega/manifesto.py": "1f21a1b047874be549b71770b33254211529e2564aa6a413be5205f9652b2942",
+  "radar/entrega/publicar.py": "b15ced376eb979a6458da54debd042d2900c541280d0e742480b69e223396b77",
   "radar/fluxos/__init__.py": "d116ad7ac758b8c0b471636509d4fb1010847a3be3722a9457a41af0eff93a75",
   "radar/fluxos/estudo.py": "30b718b357293a9d985a2a06bc28ea85d9be5484af36b38f77a4bfe9da67263f",
   "radar/fluxos/monitor.py": "a294d25518e5c21c7c717568dd65a68df0d46e812882f0f2676094f3e21a0a0d",
@@ -59,7 +59,7 @@
   "radar/modelos/sazonal.py": "c6a8c26a7b4f4d79205b8b8d6f6b8f89cf68403f7d2efde7acc567eed565f516",
   "radar/monitoramento/__init__.py": "a5ef6d906ccb76d45ff71540c4286acbe604841b3f725ea4ca7d1da773e216fb",
   "radar/monitoramento/previsao_viva.py": "537e3121cdec36478f8cc998ac329e9f2d5673acf5aeac86d7399417c6ad6cf3",
-  "radar/monitoramento/saude.py": "02c6084922b185532fc6c86371495022523646af22f7eca2ee2c3dd0f1d46574",
+  "radar/monitoramento/saude.py": "f2bfb4ee2e7ca86c1d25396d1ef40e7752fbe89ff520649756b8c1cae432a9fd",
   "radar/monitoramento/situacao.py": "ce40c647d0ab77a3fd2e202eb6faae8d6e795bb1fe7939023f936f07dd0bd216",
   "radar/nucleo/__init__.py": "be00f34a67e7c1fccf57aafeb015d571d644fbb7e6da10ab3b609667c63fc3e7",
   "radar/nucleo/base.py": "9a0ae2dc220ba0ba31e50a0f8ff877e2730534cfa64129fcc44fd932187b8e67"
@@ -277,6 +277,16 @@
    ],
    "bytes": 283801,
    "sha256": "38be9a2009bfecf57c1d0e4424959826a434f99a0f9b24929205ca718beb889f"
+  },
+  "docs/dados/mapa.json": {
+   "etapa": "radar/entrega/publicar.py",
+   "entradas": [
+    "dados/marts",
+    "dados/auditoria",
+    "malha"
+   ],
+   "bytes": 26774,
+   "sha256": "21f9fe60ce2912dddb29f90a69880390de872983118e1e27432e77f71de7cce2"
   }
  }
 }

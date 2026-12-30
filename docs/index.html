@@ -4,217 +4,167 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Radar Dengue Brasil</title>
-<meta name="claude:search" content="Painel de BI, em português, sobre dengue nos estados do Brasil de 2014 a 2024. Tem mapa por incidência, série semanal com limite endêmico, previsão de até oito semanas que pode ser revista semana a semana, desempenho do modelo contra regras simples e trilha de auditoria com commit e hash das fontes. Azul e carmim com letra serifada. Também: dashboard de vigilância epidemiológica, observatório de arboviroses.">
+<meta name="claude:search" content="Painel de monitoramento de dengue e chikungunya em 155 cidades do Brasil, em português. Mostra mapa por nível de alerta, lista de prioridade, série e previsão de quatro semanas de cada cidade, resumo por região e a saúde do próprio sistema: coleta, dados e modelo. Azul e carmim com letra serifada. Também: BI de vigilância epidemiológica, dashboard ao vivo de arboviroses.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1217);--ink:light-dark(#10131a,#eef1f5);--soft:light-dark(#4a5160,#b3bbc8);--line:light-dark(#d5dae2,#2c3440);--s1:light-dark(#1668ad,#338ced);--s2:light-dark(#c9202c,#eb6263);--mut:light-dark(#8b95a5,#7d8796);--mist:light-dark(#e9f1f8,#182230);--blue:#0b4f8a}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1217);--ink:light-dark(#10131a,#eef1f5);--soft:light-dark(#4a5160,#b3bbc8);--line:light-dark(#d5dae2,#2c3440);--s1:light-dark(#1668ad,#338ced);--s2:light-dark(#c9202c,#eb6263);--mut:light-dark(#8b95a5,#7d8796);--mist:light-dark(#e9f1f8,#182230);--blue:#0b4f8a;--n1:#5fbf8b;--n2:#f5cf3d;--n3:#f28a2e;--n4:#d92b36}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}html{scroll-padding-top:16px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Literata,Georgia,serif;overflow-x:clip;font-variant-numeric:tabular-nums}
 h1,h2,h3,p,ul,dl,dd,figure{margin:0;padding:0}h1,h2,h3{font-weight:600;line-height:1.12;text-wrap:balance}
 h2{font-size:clamp(27px,3.4vw,38px);letter-spacing:-.01em}h3{font-size:20px}
-.band{padding:clamp(36px,5vw,68px) max(4vw,16px)}.in{max-width:1240px;margin:auto}.mist{background:var(--mist)}
-.lead{color:var(--soft);max-width:66ch;margin-top:12px}.n{color:var(--soft);font-size:14px;margin-top:10px;max-width:72ch}
-a{color:inherit;text-underline-offset:3px}svg{display:block;width:100%}svg text{font:13px Literata,Georgia,serif;fill:var(--soft)}svg .b{font-weight:600;fill:var(--ink)}
+.band{padding:clamp(36px,5vw,64px) max(4vw,16px)}.in{max-width:1240px;margin:auto}.mist{background:var(--mist)}
+.lead{color:var(--soft);max-width:68ch;margin-top:12px}.n{color:var(--soft);font-size:14px;margin-top:10px;max-width:74ch}
+a{color:inherit;text-underline-offset:3px}svg{display:block;width:100%}svg text{font:13px Literata,Georgia,serif;fill:var(--soft)}
 select,button{font:600 16px Literata,Georgia,serif;min-height:44px;color:inherit}:focus-visible{outline:3px solid var(--s2);outline-offset:2px}
-.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 56px;margin-top:32px}
-.key{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14px;color:var(--soft);margin:10px 0 6px}.key span::before{content:"";display:inline-block;width:18px;height:0;border-top:3px solid var(--c);margin-right:7px;vertical-align:4px}.key .d::before{border-top-style:dashed}.key .f::before{height:12px;border:0;background:var(--c);vertical-align:-1px}
-.box{position:relative}.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;line-height:1.4;padding:7px 10px;width:max-content;max-width:210px;z-index:3;top:0;left:0}
-@media(max-width:820px){.g2{grid-template-columns:minmax(0,1fr)}}
+.lv{display:inline-flex;align-items:center;gap:7px;white-space:nowrap}.lv::before{content:"";width:13px;height:13px;border-radius:50%;background:var(--c);border:1px solid #0004}
+.key{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14px;color:var(--soft);margin:10px 0 6px}.key .k::before{content:"";display:inline-block;width:18px;height:0;border-top:3px solid var(--c);margin-right:7px;vertical-align:4px}.key .d::before{border-top-style:dashed}.key .f::before{height:12px;border:0;background:var(--c);vertical-align:-1px}
+.box{position:relative}.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;line-height:1.4;padding:7px 10px;width:max-content;max-width:220px;z-index:3;top:0;left:0}
+.sel{background:var(--bg);border:2px solid var(--ink);padding:0 12px;border-radius:0;max-width:100%}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <style>
-.top{background:var(--blue);color:#fff;padding:0 max(4vw,16px) clamp(28px,4vw,48px)}
-nav{display:flex;flex-wrap:wrap;gap:0 22px;align-items:center;padding-block:10px}nav b{margin-right:auto;font-size:19px}nav a{min-height:44px;display:flex;align-items:center}
-.hero{display:grid;grid-template-columns:1.1fr 1fr;gap:20px 48px;align-items:center}h1{font-size:clamp(32px,4.6vw,50px);letter-spacing:-.015em}
-.hero .f{font-size:18px;margin-top:16px;max-width:36em}
-.ctl{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}.ctl label{font-size:14px;display:grid;gap:4px}.ctl select{background:#fff;color:#10131a;border:0;padding:0 12px;border-radius:0}
+.top{background:var(--blue);color:#fff;padding:0 max(4vw,16px) clamp(28px,4vw,44px)}
+nav{display:flex;flex-wrap:wrap;gap:0 22px;align-items:center;padding-block:10px}nav b{margin-right:auto;font-size:19px}nav a{min-height:44px;display:flex;align-items:center}nav [aria-current]{text-decoration-thickness:3px;font-weight:600}
+.hero{display:grid;grid-template-columns:1.1fr 1fr;gap:20px 48px;align-items:center}h1{font-size:clamp(31px,4.4vw,48px);letter-spacing:-.015em}
+.hero .f{font-size:18px;margin-top:14px;max-width:36em}
+.ctl{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}.ctl label{font-size:14px;display:grid;gap:4px}.ctl select{background:#fff;color:#10131a;border:0;padding:0 12px;border-radius:0}
 .kpi{display:grid;grid-template-columns:repeat(4,auto);gap:14px 24px;margin-top:24px;justify-content:space-between}.kpi b{display:block;font-size:clamp(24px,2.8vw,34px);line-height:1.15;white-space:nowrap}.kpi span{font-size:14px}
-#mapa path{cursor:pointer;stroke:var(--blue);stroke-width:1.2}#mapa path.sel{stroke:#c9202c;stroke-width:3}#mapa text{fill:#0b2f52;font-size:13px;font-weight:600;text-anchor:middle;pointer-events:none}#mapa text.w{fill:#fff}
-.esc{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;margin-top:6px}.esc i{display:inline-block;width:14px;height:14px;margin-right:6px;vertical-align:-2px;border:1px solid #ffffff80}
-#load{height:4px;background:#ffffff40;margin-top:16px}#load i{display:block;height:100%;width:0;background:#fff}
+#mapa .t{fill:#1c649f;stroke:#4d8abd;stroke-width:1}#mapa circle{cursor:pointer;stroke:#062e52;stroke-width:1}#mapa circle.on{stroke:#fff;stroke-width:3}
+.esc{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px;margin-top:6px}
+.aviso{background:var(--s2);color:#fff;padding:12px max(4vw,16px)}
 @media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}nav b{width:100%}.kpi{grid-template-columns:1fr 1fr;justify-content:stretch}}
 </style>
+<p class="aviso" id="velho" hidden></p>
 <header class="top"><div class="in">
-<nav aria-label="Seções"><b>Radar Dengue Brasil</b><a href="#estado">Estado</a><a href="#prova">Prova do modelo</a><a href="#auditoria">Auditoria</a><a href="https://github.com/guilhevimu/radar-dengue-brasil">GitHub</a></nav>
+<nav aria-label="Páginas"><b>Radar Dengue Brasil</b><a href="index.html" aria-current="page">Agora</a><a href="historico.html">Histórico e prova</a><a href="documentacao.html">Documentação</a><a href="https://github.com/guilhevimu/radar-dengue-brasil">GitHub</a></nav>
 <div class="hero"><div>
-<h1>Dengue nos estados, vista até oito semanas à frente</h1>
-<p class="f" id="achado">Lendo os dados publicados.</p><div id="load" role="progressbar" aria-label="Carregando dados"><i></i></div>
-<div class="ctl"><label for="uf">Estado<select id="uf"></select></label><label for="ano">Ano<select id="ano"></select></label></div>
+<h1 id="h1">Dengue e chikungunya nas maiores cidades do Brasil</h1>
+<p class="f" id="sub">Carregando a última rodada.</p>
+<div class="ctl"><label for="doenca">Doença<select id="doenca"><option value="dengue">Dengue</option><option value="chikungunya">Chikungunya</option></select></label><label for="uf">Estado<select id="uf"><option value="">Todos</option></select></label></div>
 <div class="kpi" id="kpi" aria-live="polite"></div>
 </div>
-<div class="box"><svg id="mapa" viewBox="0 0 512 512" role="img" aria-label="Mapa do Brasil com casos de dengue por 100 mil habitantes em cada estado"></svg><div class="esc" id="esc"></div></div>
+<div class="box"><svg id="mapa" viewBox="0 0 512 512" role="img" aria-label="Mapa das cidades monitoradas, com cor pelo nível de alerta e tamanho pelos casos"></svg><div class="esc" id="esc"></div><div class="tip" id="mt" hidden></div></div>
 </div></div></header>
 
 <main>
-<section class="band" id="estado"><div class="in">
-<h2 id="t-serie">A temporada, semana a semana</h2>
-<p class="lead">O limite endêmico é o teto do que se espera para a época, calculado só com os cinco anos anteriores do próprio estado. Acima dele, a semana é anormal.</p>
-<div class="key"><span style="--c:var(--s1)">Casos prováveis</span><span class="d" style="--c:var(--s2)">Limite endêmico</span><span style="--c:var(--mut)">Esperado para a época</span></div>
-<div class="box" id="serie"></div>
-<style>
-#mun{display:grid;gap:9px;margin-top:16px}#mun div{display:grid;grid-template-columns:minmax(8em,14em) 1fr;gap:14px;align-items:center}#mun i{display:block;height:18px;background:var(--s1);border-radius:0 4px 4px 0}#mun span:last-child{display:flex;gap:8px;align-items:center;white-space:nowrap}
-.rep{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;margin-top:16px}.rep button{background:none;border:2px solid var(--ink);width:44px;font-size:20px;cursor:pointer}.rep input{width:100%;accent-color:var(--s1);height:44px}
-.ver{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;align-items:center;margin-top:14px}.ver b{font-size:40px;line-height:1}
-</style>
-<div class="g2">
-<div><h3>O que o modelo via naquela semana</h3>
-<p class="n">Escolha uma data entre 2022 e 2024. A previsão usa só o que já estava na base até ali; os pontos mostram o que veio depois.</p>
-<div class="rep"><button id="ant" aria-label="Data anterior">‹</button><input type="range" id="quando" min="0" max="77" value="54" aria-label="Data da previsão"><button id="prox" aria-label="Próxima data">›</button></div>
-<div class="key"><span style="--c:var(--s1)">Observado</span><span class="f" style="--c:color-mix(in srgb,var(--s2) 40%,transparent)">Faixa de 50%</span><span class="f" style="--c:color-mix(in srgb,var(--s2) 18%,transparent)">Faixa de 80%</span><span class="d" style="--c:var(--mut)">Repetir a última semana</span></div>
-<div class="box" id="fan"></div><div class="ver" id="ver" aria-live="polite"></div></div>
-<div><h3 id="t-mun">Municípios mais atingidos</h3><p class="n">Casos por 100 mil habitantes no ano, só municípios com 50 mil habitantes ou mais.</p><div id="mun"></div></div>
-</div></div></section>
-
-<section class="band mist" id="prova"><div class="in">
-<h2>O modelo ganha das regras simples, e a vantagem depende da regra</h2>
-<p class="lead">Teste em 2022, 2023 e 2024, anos que não participaram de nenhuma escolha. O erro é medido pelo WIS, que pune tanto errar o valor quanto exagerar ou esconder a incerteza.</p>
-<style>.dot{display:grid;gap:14px;margin-top:24px}.dot>div{display:grid;grid-template-columns:minmax(0,21em) 1fr 4.2em;gap:6px 20px;align-items:center}.dot b{font-size:22px;text-align:right}.iv{position:relative;height:22px;border-left:2px solid var(--mut)}.iv i{position:absolute;top:9px;height:4px;background:var(--s1)}.iv u{position:absolute;top:4px;width:14px;height:14px;border-radius:50%;background:var(--s1);margin-left:-7px}
-@media(max-width:700px){.dot>div{grid-template-columns:1fr auto}.iv{grid-column:1/-1;grid-row:2}}</style>
-<div class="dot" id="ganhos"></div><p class="n">Redução do erro, com intervalo de 95% por reamostragem de blocos de 13 semanas. A linha vertical marca ganho zero. As linhas marcadas como posteriores foram calculadas depois de abrir o teste e não serviram para escolher o modelo.</p>
-<div class="g2">
-<div><h3>Quanto mais longe, maior a diferença</h3><p class="n">Erro médio por semanas à frente, em escala logarítmica. Menor é melhor.</p><div class="box" id="hor"></div></div>
-<div><h3>Quando ele diz 80%, acontece 80%?</h3><p class="n">Chance prevista de passar do limite em quatro semanas contra a frequência real. Na diagonal, a previsão é honesta.</p><div class="box" id="cal"></div></div>
-<div><h3>Vale a pena agir pelo modelo?</h3><p class="n">Benefício líquido conforme a chance mínima que faria o gestor agir. Acima das outras linhas, o modelo leva a decisões melhores.</p><div class="box" id="dec"></div></div>
-<div><h3>Onde ele ainda falha</h3><style>#falha p{margin-top:14px}#falha b{font-size:24px}</style><div id="falha"></div></div>
-</div></div></section>
-
-<section class="band"><div class="in"><h2>Estado por estado</h2><p class="lead">Incidência no ano escolhido e ganho do modelo sobre repetir a última semana, no teste. Onde o intervalo cruza zero, não há prova de ganho.</p>
-<style>.tb{width:100%;border-collapse:collapse;margin-top:20px}.tb th{font-size:14px;text-align:left;color:var(--soft);font-weight:400;padding:8px 10px 8px 0}.tb td{border-top:1px solid var(--line);padding:7px 10px 7px 0}.tb .r{text-align:right}.tb td.iv{border-left:0;width:32%;height:auto}.tb button{background:none;border:0;padding:0;text-align:left;cursor:pointer;text-decoration:underline;text-decoration-color:var(--mut);text-underline-offset:4px}.tb .iv span{position:relative;display:block;height:22px}.tb .z{position:absolute;top:0;bottom:0;width:1px;background:var(--mut)}.tb tr.on td{background:var(--mist)}.tb i{position:absolute;top:9px;height:4px;background:var(--s1)}.tb u{position:absolute;top:5px;width:12px;height:12px;border-radius:50%;background:var(--s1);margin-left:-6px}.tb .no i,.tb .no u{background:var(--mut)}
-@media(max-width:640px){.tb .opt{display:none}.tb td,.tb th{padding-right:8px}.tb td.iv{width:34%}}</style>
-<table class="tb"><thead><tr><th>Estado</th><th class="r opt">Casos</th><th class="r">Por 100 mil</th><th>Redução do erro, −20% a 80%</th><th class="r opt">Cobertura de 80%</th></tr></thead><tbody id="tb"></tbody></table></div></section>
-
-<section class="band mist" id="auditoria"><div class="in">
-<h2 id="t-q">Auditoria</h2>
-<p class="lead">Cada número desta página sai de um arquivo versionado. As fontes estão presas a um commit e a um hash; se um byte mudar, o processamento para.</p>
-<style>.ql{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px;margin-top:24px}.ql li{border-top:1px solid var(--mut);padding:14px 0}.ql p{color:var(--soft);font-size:15px}.ql .m{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 14px;font-weight:600}.st{white-space:nowrap}.st::before{content:"✓ ";color:var(--s1)}.st.alerta::before{content:"! ";color:var(--s2);font-weight:600}
-.src{display:grid;gap:18px;margin-top:16px}.src p{font-size:15px;color:var(--soft)}.src code{font:13px ui-monospace,Menlo,monospace;overflow-wrap:anywhere}@media(max-width:820px){.ql{grid-template-columns:minmax(0,1fr)}}</style>
-<ul class="ql" id="ql"></ul>
-<div class="g2">
-<div><h3>Duas contagens que não podem ser misturadas</h3><p class="n">A série nacional traz casos notificados. A soma dos municípios traz casos prováveis, sem os descartados. Até 2015 elas coincidem; depois se afastam. Este painel usa só a segunda.</p><div class="key"><span class="f" style="--c:var(--s1)">Prováveis, por município</span><span class="f" style="--c:var(--mut)">Notificados, série nacional</span></div><div class="box" id="nac"></div></div>
-<div><h3>De onde vêm os dados</h3><div class="src" id="src"></div></div></div>
-<style>.lim{margin-top:44px;display:grid;grid-template-columns:1fr 2fr;gap:16px 48px}.lim ul{padding-left:1.1em;display:grid;gap:8px}.rp{overflow-x:auto;background:var(--ink);color:var(--bg);padding:16px;margin:12px 0 0;font:14px/1.6 ui-monospace,Menlo,monospace}@media(max-width:820px){.lim{grid-template-columns:minmax(0,1fr)}}</style>
-<div class="lim"><h3>O que este painel não prova</h3><ul>
-<li>A base é consolidada. Em tempo real os últimos números chegam incompletos, e o desempenho seria pior.</li>
-<li>Os estados vão até 28 de dezembro de 2024. Isto é um estudo retrospectivo, não um alerta em operação.</li>
-<li>O Espírito Santo fica sem dado desde 2020, quando adotou sistema próprio de notificação.</li>
-<li>As taxas usam a população de 2020 em todos os anos.</li>
-<li>Clima, sorotipo e vacinação não entram no modelo.</li></ul>
-<h3>Refazer tudo</h3><div><p>Um comando baixa as fontes, confere os hashes, treina, testa e regrava os arquivos que esta página lê.</p><pre class="rp">git clone https://github.com/guilhevimu/radar-dengue-brasil
-cd radar-dengue-brasil
-pip install -r requirements.txt
-python -m radar tudo
-python -m radar verificar</pre></div></div>
+<section class="band" id="prioridade"><div class="in">
+<h2>Onde olhar primeiro</h2>
+<p class="lead">Cidades em ordem de nível de alerta e, dentro dele, de incidência. Toque em uma para ver a série e a previsão.</p>
+<style>.tb{width:100%;border-collapse:collapse;margin-top:20px}.tb th{font-size:14px;text-align:left;color:var(--soft);font-weight:400;padding:8px 12px 8px 0;vertical-align:bottom}.tb td{border-top:1px solid var(--line);padding:6px 12px 6px 0}.tb .r{text-align:right}.tb button{background:none;border:0;padding:0;text-align:left;cursor:pointer;text-decoration:underline;text-decoration-color:var(--mut);text-underline-offset:4px}.tb tr.on td{background:var(--mist)}.up{color:var(--s2);font-weight:600}
+.mais{margin-top:18px;background:none;border:2px solid var(--ink);padding:0 20px;cursor:pointer}
+@media(max-width:900px){.tb .o2{display:none}}@media(max-width:640px){.tb .o1{display:none}.tb .lv{font-size:0}.tb td,.tb th{padding-right:9px}}</style>
+<table class="tb"><thead><tr><th>Cidade</th><th>Alerta</th><th class="r">Casos em 4 semanas</th><th class="r">Variação</th><th class="r o1">Por 100 mil</th><th class="r o1">Rt</th><th class="r o2" id="thp">Previsão, próximas 4</th></tr></thead><tbody id="tb"></tbody></table>
+<button class="mais" id="mais">Mostrar todas</button>
+<p class="n">Casos estimados pela fonte, já corrigidos pelo atraso de notificação. Variação contra as quatro semanas anteriores, só onde havia ao menos 10 casos. Rt acima de 1 indica transmissão em alta.</p>
 </div></section>
+
+<section class="band mist" id="cidade"><div class="in">
+<h2 id="tc">Cidade</h2><p class="lead" id="lc"></p>
+<div style="margin-top:16px"><label for="cid" class="n">Trocar de cidade</label><br><select class="sel" id="cid"></select></div>
+<div class="key" id="kc"></div><div class="box" id="ser"></div>
+<style>.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 56px;margin-top:32px}@media(max-width:820px){.g2{grid-template-columns:minmax(0,1fr)}}</style>
+<div class="g2"><div><h3>Ritmo da transmissão (Rt)</h3><p class="n">Acima da linha de 1, cada caso gera mais de um.</p><div class="box" id="rt"></div></div>
+<div><h3 id="tp">O que vem nas próximas quatro semanas</h3><div id="prev"></div></div></div>
+</div></section>
+
+<section class="band"><div class="in"><h2>Por região</h2>
+<style>.rg{display:grid;gap:16px;margin-top:22px}.rg>div{display:grid;grid-template-columns:8em 1fr 15em;gap:6px 20px;align-items:center}.rg .bar{display:flex;gap:2px;height:26px}.rg .bar i{display:block;background:var(--c)}@media(max-width:760px){.rg>div{grid-template-columns:1fr auto}.rg .bar{grid-column:1/-1;grid-row:2}}</style>
+<p class="lead">Parte das cidades de cada região em cada nível de alerta.</p><div class="rg" id="rg"></div></div></section>
+
+<section class="band mist" id="saude"><div class="in">
+<h2 id="ts">Saúde do sistema</h2><p class="lead">O painel vigia a si mesmo: se a fonte atrasa, muda de formato ou o modelo piora, aparece aqui.</p>
+<style>.ql{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px;margin-top:22px}.ql li{border-top:1px solid var(--mut);padding:13px 0}.ql p{color:var(--soft);font-size:15px}.ql .m{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 14px;font-weight:600}.st::before{content:"✓ ";color:var(--s1)}.st.alerta::before,.st.falha::before{content:"! ";color:var(--s2)}.st.aguardando::before{content:"… "}
+.lg{width:100%;border-collapse:collapse;margin-top:12px;font-size:15px}.lg td,.lg th{border-top:1px solid var(--mut);padding:7px 10px 7px 0;text-align:left}.lg th{border:0;font-weight:400;color:var(--soft);font-size:14px}
+.cmp{display:grid;gap:12px;margin-top:14px}.cmp div{display:grid;grid-template-columns:12em 1fr;gap:12px;align-items:center}.cmp i{display:inline-block;height:20px;background:var(--mut);margin-right:8px;vertical-align:middle}.cmp .me i{background:var(--s1)}@media(max-width:820px){.ql{grid-template-columns:minmax(0,1fr)}}@media(max-width:480px){.cmp div{grid-template-columns:1fr;gap:2px}}</style>
+<ul class="ql" id="ql"></ul>
+<div class="g2"><div><h3>Últimas rodadas</h3><table class="lg"><thead><tr><th>Quando (Brasília)</th><th>Respostas</th><th>Dado até</th><th>Alertas</th></tr></thead><tbody id="lg"></tbody></table></div>
+<div><h3>Erro da previsão, em simulação</h3><p class="n">Últimos 12 meses, nas mesmas cidades. Menor é melhor. A nota das previsões registradas começa a sair quando os casos se consolidam.</p><div class="cmp" id="cmp"></div></div></div>
+</div></section>
+
+<section class="band"><div class="in"><h2>Levar os dados</h2>
+<style>.dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 40px;margin-top:22px}.dl p{color:var(--soft);font-size:15px;margin-top:4px}@media(max-width:820px){.dl{grid-template-columns:minmax(0,1fr)}}</style>
+<div class="dl"><div><a href="https://raw.githubusercontent.com/guilhevimu/radar-dengue-brasil/main/docs/dados/monitor/serie_dengue.csv"><b>Dengue, 104 semanas (CSV)</b></a><p>Casos, estimativa, Rt e nível de cada cidade.</p></div>
+<div><a href="https://github.com/guilhevimu/radar-dengue-brasil/tree/main/docs/dados/monitor/versoes"><b>Versões de cada rodada</b></a><p>O que a fonte dizia em cada data. Serve para testar previsões como em tempo real.</p></div>
+<div><a href="https://github.com/guilhevimu/radar-dengue-brasil/tree/main/docs/dados/monitor/previsoes"><b>Previsões registradas</b></a><p>Gravadas uma vez, nunca reescritas.</p></div></div></div></section>
 </main>
 <style>footer{background:var(--blue);color:#fff}footer p{max-width:80ch}footer p+p{margin-top:10px;font-size:14px}</style>
-<footer class="band"><div class="in"><p>Radar Dengue Brasil, projeto de Guilherme Vieira Muniz. Código, dados tratados e protocolo em <a href="https://github.com/guilhevimu/radar-dengue-brasil">github.com/guilhevimu/radar-dengue-brasil</a>.</p><p>Fonte principal: OpenDengue V1.4 (Clarke et al., 2024). Uso em pesquisa e portfólio; não substitui a vigilância oficial.</p></div></footer>
+<footer class="band"><div class="in"><p>Dados do <a href="https://info.dengue.mat.br">InfoDengue</a>, da Fiocruz e da FGV. Previsão e painel: Radar Dengue Brasil, de Guilherme Vieira Muniz.</p><p>Projeto independente de pesquisa e portfólio, sem vínculo com o InfoDengue. Não substitui a vigilância oficial nem orienta cuidado individual.</p></div></footer>
 
 <script>
 {
 const $=i=>document.getElementById(i),E=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const nf=new Intl.NumberFormat('pt-BR'),n0=x=>x==null?'sem dado':nf.format(Math.round(x)),pc=(x,d=0)=>(x*100).toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d})+'%';
-const kk=x=>x>=1e6?(x/1e6).toLocaleString('pt-BR',{maximumFractionDigits:2})+' mi':x>=1e4?nf.format(Math.round(x/1e3))+' mil':nf.format(Math.round(x));
-const dt=s=>s.split('-').reverse().join('/'),mais=(s,d)=>{const[a,b,c]=s.split('-').map(Number);return new Date(Date.UTC(a,b-1,c+d)).toISOString().slice(0,10)};
-const MES=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
-let J,SE={},PR={},OR=[],uf='PB',ano=2024;
-const RAMPA=['#2b6799','#5b8fba','#93b8d6','#c9deee','#ffffff'],CORTE=[100,300,1000,3000],cor=v=>v==null?'none':RAMPA[CORTE.filter(c=>v>=c).length];
+const nf=new Intl.NumberFormat('pt-BR'),n0=x=>x==null?'sem dado':nf.format(Math.round(x)),n1=(x,d=1)=>x==null?'sem dado':x.toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d}),pc=(x,d=0)=>n1(x*100,d)+'%',vr=x=>x==null?'poucos casos':(x>0?'+':x<0?'−':'')+pc(Math.abs(x));
+const kk=x=>x>=1e6?n1(x/1e6)+' mi':x>=1e4?nf.format(Math.round(x/1e3))+' mil':nf.format(Math.round(x)),dt=s=>s.slice(0,10).split('-').reverse().join('/'),dc=s=>dt(s).slice(0,5);
+const mais=(s,d)=>{const[a,b,c]=s.split('-').map(Number);return new Date(Date.UTC(a,b-1,c+d)).toISOString().slice(0,10)};
+const NV=['','Verde','Amarelo','Laranja','Vermelho'],MES=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'],lv=n=>`<span class="lv" style="--c:var(--n${n})">${NV[n]}</span>`;
+const RAW='https://raw.githubusercontent.com/guilhevimu/radar-dengue-brasil/main/docs/dados/monitor/',LOC='dados/monitor/';
+let base=LOC,J,MAPA,SER={},LIM={},PRV={},doenca='dengue',uf='',cid=null,todas=false;
+async function pega(f,raiz){const r=await fetch(raiz+f);if(!r.ok)throw Error(f+' '+r.status);return r.text()}
+const csv=t=>{const[h,...l]=t.trim().split('\n'),c=h.split(',');return l.map(x=>{const v=x.split(','),o={};c.forEach((k,i)=>o[k]=v[i]===''?null:isNaN(v[i])?v[i]:+v[i]);return o})};
+const grupo=a=>{const o={};a.forEach(x=>(o[x.ibge]??=[]).push(x));return o};
 const passo=m=>{const p=10**Math.floor(Math.log10(m/4||1)),r=m/4/p;return p*(r<1.5?1:r<3?2:r<7?5:10)};
-// área de desenho com eixos, dica e cruz
-function quadro(el,{h=300,x0,x1,y0=0,y1,yt,xt,fmt=kk,ml=52,mr=12,rot}){
-  const w=Math.max(280,el.clientWidth),mt=12,mb=30,X=v=>ml+(v-x0)/(x1-x0)*(w-ml-mr),Y=v=>mt+(y1-v)/(y1-y0)*(h-mt-mb);
-  if(!yt){const s=passo(y1-y0);yt=[];for(let v=Math.ceil(y0/s)*s;v<=y1+1e-9;v+=s)yt.push(+v.toFixed(6))}
-  const g=yt.map(v=>`<line x1="${ml}" x2="${w-mr}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${ml-8}" y="${Y(v)+4}" text-anchor="end">${fmt(v)}</text>`).join('')+xt.map(([v,t])=>`<text x="${X(v)}" y="${h-8}" text-anchor="middle">${t}</text>`).join('');
-  return{w,h,X,Y,mt,mb,ml,mr,pinta(c){el.innerHTML=`<svg viewBox="0 0 ${w} ${h}" height="${h}" role="img" aria-label="${E(rot)}">${g}${c}<g class="cz"></g></svg><div class="tip" hidden></div>`},
-   dica(pts,html){const s=el.querySelector('svg'),t=el.querySelector('.tip'),cz=el.querySelector('.cz');const mv=e=>{const r=s.getBoundingClientRect(),px=(e.clientX-r.left)*w/r.width;let i=0;pts.forEach((p,k)=>{if(Math.abs(X(p)-px)<Math.abs(X(pts[i])-px))i=k});cz.innerHTML=`<line x1="${X(pts[i])}" x2="${X(pts[i])}" y1="${mt}" y2="${h-mb}" stroke="var(--mut)"/>`;t.innerHTML=html(i);t.hidden=false;const L=X(pts[i])*r.width/w;t.style.left=Math.max(0,Math.min(r.width-t.offsetWidth,L>r.width/2?L-t.offsetWidth-12:L+12))+'px'};s.onpointermove=s.onpointerdown=mv;s.onpointerleave=()=>{t.hidden=true;cz.innerHTML=''}}}}
-const lin=(q,p,c,x='')=>{let d='',m=true;p.forEach(([a,b])=>{if(b==null){m=true;return}d+=(m?'M':'L')+q.X(a).toFixed(1)+' '+q.Y(b).toFixed(1);m=false});return`<path d="${d}" fill="none" stroke="${c}" stroke-width="2.2" stroke-linejoin="round" ${x}/>`};
-const area=(q,p,c)=>`<path d="M${p.map(([a,,b])=>q.X(a).toFixed(1)+' '+q.Y(b).toFixed(1)).join('L')}L${[...p].reverse().map(([a,b])=>q.X(a).toFixed(1)+' '+q.Y(b).toFixed(1)).join('L')}Z" fill="${c}"/>`;
-const ua=(u,a)=>J.uf_ano.find(r=>r.uf===u&&r.ano===a);
+function quadro(el,{h=300,x0,x1,y1,xt,rot,fmt=kk,ml=52,mr=14}){const w=Math.max(280,el.clientWidth),mt=12,mb=30,X=v=>ml+(v-x0)/(x1-x0)*(w-ml-mr),Y=v=>mt+(y1-v)/y1*(h-mt-mb),s=passo(y1);let g='';for(let v=0;v<=y1+1e-9;v+=s)g+=`<line x1="${ml}" x2="${w-mr}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${ml-8}" y="${Y(v)+4}" text-anchor="end">${fmt(v)}</text>`;g+=xt.map(([v,t])=>`<text x="${X(v)}" y="${h-8}" text-anchor="middle">${t}</text>`).join('');
+ return{X,Y,w,h,mt,mb,pinta(c){el.innerHTML=`<svg viewBox="0 0 ${w} ${h}" height="${h}" role="img" aria-label="${E(rot)}">${g}${c}<g class="cz"></g></svg><div class="tip" hidden></div>`},dica(pts,html){const S=el.querySelector('svg'),t=el.querySelector('.tip'),cz=el.querySelector('.cz'),mv=e=>{const r=S.getBoundingClientRect(),px=(e.clientX-r.left)*w/r.width;let i=0;pts.forEach((p,k)=>{if(Math.abs(X(p)-px)<Math.abs(X(pts[i])-px))i=k});cz.innerHTML=`<line x1="${X(pts[i])}" x2="${X(pts[i])}" y1="${mt}" y2="${h-mb}" stroke="var(--mut)"/>`;t.innerHTML=html(i);t.hidden=false;const L=X(pts[i])*r.width/w;t.style.left=Math.max(0,Math.min(r.width-t.offsetWidth,L>r.width/2?L-t.offsetWidth-12:L+12))+'px'};S.onpointermove=S.onpointerdown=mv;S.onpointerleave=()=>{t.hidden=true;cz.innerHTML=''}}}}
+const lin=(q,p,c,x='')=>{let d='',m=true;p.forEach(([a,b])=>{if(b==null){m=true;return}d+=(m?'M':'L')+q.X(a).toFixed(1)+' '+q.Y(b).toFixed(1);m=false});return`<path d="${d}" fill="none" stroke="${c}" stroke-width="2.2" stroke-linejoin="round" ${x}/>`},area=(q,p,c)=>`<path d="M${p.map(([a,,b])=>q.X(a).toFixed(1)+' '+q.Y(b).toFixed(1)).join('L')}L${[...p].reverse().map(([a,b])=>q.X(a).toFixed(1)+' '+q.Y(b).toFixed(1)).join('L')}Z" fill="${c}"/>`;
+const lista=()=>J.situacao.filter(x=>x.doenca===doenca&&(!uf||x.uf===uf));
 
 function topo(){
-  const r=ua(uf,ano),sem=(SE[uf]||[]).filter(s=>s.ano===ano),ac=sem.filter(s=>s.limite!=null&&s.casos>s.limite).length,tem=sem.some(s=>s.limite!=null)&&r.casos!=null;
-  const ord=J.uf_ano.filter(x=>x.ano===ano&&x.incidencia!=null).sort((a,b)=>b.incidencia-a.incidencia),pos=ord.findIndex(x=>x.uf===uf)+1;
-  $('kpi').innerHTML=[[r.casos==null?'sem dado':kk(r.casos),`casos em ${ano}`],[r.casos==null?'sem dado':n0(r.incidencia),'por 100 mil habitantes'],[pos?pos+'º':'sem dado',`de ${ord.length} em incidência`],[tem?ac:'sem dado',`semanas acima do limite, de ${sem.length}`]].map(k=>`<div><b>${k[0]}</b><span>${k[1]}</span></div>`).join('');
-  $('mapa').innerHTML='<defs><pattern id="sd" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="#1d5c93"/><rect width="2" height="7" fill="#ffffff90"/></pattern></defs>'+Object.keys(J.mapa).sort((a,b)=>(a===uf)-(b===uf)).map(k=>{const v=ua(k,ano).incidencia;return`<path d="${J.mapa[k].d}" data-u="${k}" fill="${v==null?'url(#sd)':cor(v)}" class="${k===uf?'sel':''}"/>`}).join('')+Object.entries(J.mapa).filter(([,m])=>m.a>1500).map(([k,m])=>`<text x="${m.c[0]}" y="${m.c[1]+5}" class="${(ua(k,ano).incidencia??0)<300?'w':''}">${k}</text>`).join('');
+ const d=lista(),a=d.reduce((s,x)=>s+x.casos4,0),b=d.reduce((s,x)=>s+x.antes4,0),v=b?a/b-1:null,nm=doenca==='dengue'?'Dengue':'Chikungunya',on=uf?J.ufs[uf]:'nas maiores cidades do Brasil',alta=d.filter(x=>x.variacao>.2).length,al=d.filter(x=>x.nivel>=3).length;
+ $('h1').textContent=v==null||Math.abs(v)<.05?`${nm} estável ${uf?'em '+on:on}`:`${nm} ${v>0?'subiu':'caiu'} ${pc(Math.abs(v))} em quatro semanas ${uf?'nas cidades monitoradas de '+on:on}`;
+ const r=J.rodada;$('sub').textContent=`Situação na semana de ${dt(d[0]?.semana??r.ultima_semana)}, a mais recente na fonte. As últimas semanas são estimativas e podem mudar.`;
+ $('kpi').innerHTML=[[kk(a),'casos estimados em 4 semanas'],[vr(v),'contra as 4 anteriores'],[al,`em laranja ou vermelho, de ${d.length}`],[alta,'cidades com alta acima de 20%']].map(k=>`<div><b>${k[0]}</b><span>${k[1]}</span></div>`).join('');
+ const m=Math.max(...J.situacao.filter(x=>x.doenca===doenca).map(x=>x.casos4)),K=Math.cos(14*Math.PI/180)*13;
+ $('mapa').innerHTML=Object.values(MAPA).map(p=>`<path class="t" d="${p}"/>`).join('')+[...d].sort((x,y)=>x.nivel-y.nivel||y.casos4-x.casos4).map(x=>`<circle cx="${((x.longitude+74.2)*K).toFixed(1)}" cy="${((5.6-x.latitude)*13).toFixed(1)}" r="${(4+15*Math.sqrt(x.casos4/m)).toFixed(1)}" fill="var(--n${x.nivel})" data-i="${x.ibge}" class="${x.ibge===cid?'on':''}"/>`).join('');
 }
-function serie(){
-  const d=SE[uf].filter(s=>s.ano===ano),el=$('serie'),nome=J.ufs[uf].nome;$('t-serie').textContent=`${nome} em ${ano}, semana a semana`;
-  if(d.every(s=>s.casos==null)){el.innerHTML='<p class="n">A base não traz casos do Espírito Santo desde 2020. O estado passou a usar sistema próprio, então não há o que mostrar, e zero seria falso.</p>';return}
-  const m=Math.max(...d.flatMap(s=>[s.casos,s.limite??0]))*1.05||10;let ult=-1;const xt=[];d.forEach((s,i)=>{const k=+s.inicio.slice(5,7)-1;if(s.inicio.startsWith(ano)&&k!==ult){ult=k;if(el.clientWidth>560||k%2===0)xt.push([i+1,MES[k]])}});
-  const q=quadro(el,{h:320,x0:1,x1:d.length,y1:m,xt,rot:`Casos semanais de dengue em ${nome} em ${ano}, com limite endêmico`});
-  q.pinta(area(q,d.map((s,i)=>[i+1,0,s.casos]),'color-mix(in srgb,var(--s1) 14%,transparent)')+lin(q,d.map((s,i)=>[i+1,s.esperado]),'var(--mut)')+lin(q,d.map((s,i)=>[i+1,s.limite]),'var(--s2)','stroke-dasharray="6 4"')+lin(q,d.map((s,i)=>[i+1,s.casos]),'var(--s1)'));
-  q.dica(d.map((_,i)=>i+1),i=>`Semana ${d[i].se}, de ${dt(d[i].inicio)}<br><b>${n0(d[i].casos)}</b> casos<br>Limite: ${n0(d[i].limite)}<br>Esperado: ${n0(d[i].esperado)}`);
-}
-function fan(){
-  const o=OR[+$('quando').value],el=$('fan'),P=(PR[uf]||{})[o],S=SE[uf],i=S.findIndex(s=>s.inicio===o);$('quando').setAttribute('aria-valuetext','semana de '+dt(o));
-  if(!P){el.innerHTML='<p class="n">Sem previsão para o Espírito Santo, por falta de dado desde 2020.</p>';$('ver').innerHTML='';return}
-  const pas=S.slice(i-20,i+1).map((s,k)=>[k-20,s.casos]),fut=P.map(p=>S[i+p.h]).map((s,k)=>s?[k+1,s.casos]:null).filter(Boolean),y=S[i].casos,c0=[0,y,y];
-  const m=Math.max(...pas.map(p=>p[1]),...fut.map(p=>p[1]),...P.map(p=>p.q[5]))*1.06||10;
-  const q=quadro(el,{h:300,x0:-20,x1:8,y1:m,xt:[[-16,'−16'],[-8,'−8'],[0,'data'],[4,'+4'],[8,'+8']],rot:`Previsão de oito semanas para ${J.ufs[uf].nome} feita na semana de ${dt(o)}`});
-  const S2=x=>`color-mix(in srgb,var(--s2) ${x}%,transparent)`;
-  q.pinta(area(q,[c0,...P.map(p=>[p.h,p.q[1],p.q[5]])],S2(18))+area(q,[c0,...P.map(p=>[p.h,p.q[2],p.q[4]])],S2(28))+lin(q,[[0,y],...P.map(p=>[p.h,p.pe])],'var(--mut)','stroke-dasharray="6 4"')+lin(q,[[0,y],...P.map(p=>[p.h,p.q[3]])],'var(--s2)')+`<line x1="${q.X(0)}" x2="${q.X(0)}" y1="${q.mt}" y2="${q.h-q.mb}" stroke="var(--mut)"/>`+lin(q,pas,'var(--s1)')+fut.map(p=>`<circle cx="${q.X(p[0])}" cy="${q.Y(p[1])}" r="5" fill="var(--s1)" stroke="var(--bg)" stroke-width="2"/>`).join(''));
-  const xs=[...pas.map(p=>p[0]),...P.map(p=>p.h)];
-  q.dica(xs,k=>{if(k<21)return`Semana de ${dt(S[i-20+k].inicio)}<br><b>${n0(pas[k][1])}</b> casos`;const p=P[k-21],f=S[i+p.h];return`${p.h} sem. à frente, ${dt(mais(o,7*p.h))}<br>Previsto: <b>${n0(p.q[3])}</b><br>80%: ${n0(p.q[1])} a ${n0(p.q[5])}<br>95%: ${n0(p.q[0])} a ${n0(p.q[6])}<br>Observado: ${f?n0(f.casos):'fora da base'}`});
-  const p4=P[3],s4=S[i+4],pas4=s4&&s4.limite!=null?s4.casos>s4.limite:null;
-  $('ver').innerHTML=p4.pa==null?'':`<b>${p4.pa<.01?'<1%':p4.pa>.99?'>99%':pc(p4.pa)}</b><span>de chance de passar do limite quatro semanas depois de ${dt(o)}. ${pas4==null?'A base termina antes.':pas4?'Passou.':'Não passou.'}</span>`;
-}
-function munic(){
-  const d=J.municipios.filter(m=>m.uf===uf&&m.ano===ano),m=Math.max(...d.map(x=>x.incidencia));$('t-mun').textContent=`Municípios mais atingidos: ${J.ufs[uf].nome}, ${ano}`;
-  $('mun').innerHTML=d.length?d.map(x=>`<div><span>${E(x.municipio)}</span><span><i style="width:${(x.incidencia/m*68).toFixed(1)}%"></i>${n0(x.incidencia)}</span></div>`).join(''):'<p class="n">Sem dado para este ano.</p>';
-}
-const PX=v=>Math.max(0,Math.min(100,(v+.2)*100));
 function tabela(){
-  const g=Object.fromEntries(J.ganho.filter(x=>x.recorte==='uf').map(x=>[x.valor,x])),c=Object.fromEntries(J.uf_teste.map(x=>[x.sigla,x.c80]));
-  $('tb').innerHTML=J.uf_ano.filter(x=>x.ano===ano).sort((a,b)=>(b.incidencia??-1)-(a.incidencia??-1)).map(x=>{const r=g[x.uf];return`<tr class="${x.uf===uf?'on':''}"><td><button data-u="${x.uf}">${J.ufs[x.uf].nome}</button></td><td class="r opt">${n0(x.casos)}</td><td class="r">${n0(x.incidencia)}</td><td class="iv ${r&&r.ic_inf<=0?'no':''}">${r?`<span role="img" aria-label="${pc(r.reducao)}, de ${pc(r.ic_inf)} a ${pc(r.ic_sup)}"><s class="z" style="left:20%"></s><i style="left:${PX(r.ic_inf)}%;width:${PX(r.ic_sup)-PX(r.ic_inf)}%"></i><u style="left:${PX(r.reducao)}%"></u></span>`:'sem dado'}</td><td class="r opt">${c[x.uf]!=null?pc(c[x.uf]):'sem dado'}</td></tr>`}).join('');
+ const d=lista(),v=todas?d:d.slice(0,12);$('thp').hidden=doenca!=='dengue';$('mais').hidden=d.length<=12;$('mais').textContent=todas?'Mostrar menos':`Mostrar as ${d.length}`;
+ $('tb').innerHTML=v.map(x=>`<tr class="${x.ibge===cid?'on':''}"><td><button data-i="${x.ibge}">${E(x.nome)}</button> ${x.uf}</td><td>${lv(x.nivel)}</td><td class="r">${n0(x.casos4)}</td><td class="r ${x.variacao>.2?'up':''}">${vr(x.variacao)}</td><td class="r o1">${n1(x.inc4)}</td><td class="r o1">${n1(x.rt,2)}</td>${doenca==='dengue'?`<td class="r o2">${n0(x.previsto4)}</td>`:''}</tr>`).join('');
 }
-function prova(){
-  const g=J.ganho.find(x=>x.recorte==='geral'&&x.metrica==='wis'),s=J.sensibilidade;
-  $('achado').innerHTML=`No teste de 2022 a 2024, o modelo errou <b>${pc(g.reducao)} menos</b> que repetir a última semana e <b>${pc(s[0].reducao)} menos</b> que uma regra que já conhece a época do ano.`;
-  const L=[['Frente a repetir a última semana',g],['Frente à regra que conhece a época do ano (posterior)',s[0]],['Sem as duas últimas semanas da base (posterior)',s[2]],['Sem os seis estados com menos casos (posterior)',s[3]]],mx=.55;
-  $('ganhos').innerHTML=L.map(([t,r])=>`<div><span>${t}</span><span class="iv" role="img" aria-label="de ${pc(r.ic_inf)} a ${pc(r.ic_sup)}"><i style="left:${r.ic_inf/mx*100}%;width:${(r.ic_sup-r.ic_inf)/mx*100}%"></i><u style="left:${r.reducao/mx*100}%"></u></span><b>${pc(r.reducao)}</b></div>`).join('');
-  const H=m=>J.horizonte.filter(x=>x.modelo===m).map(x=>[x.h,x.wis]),d2=v=>v.toLocaleString('pt-BR',{maximumFractionDigits:2}),hm=H('calibrado'),hp=H('persistencia'),hs=H('sazonal');
-  let q=quadro($('hor'),{h:290,x0:1,x1:8,y1:.72,fmt:d2,ml:40,xt:[1,2,3,4,5,6,7,8].map(v=>[v,v]),rot:'Erro por semanas à frente: modelo, repetir a última semana e média da época'});
-  q.pinta(lin(q,hs,'var(--mut)')+lin(q,hp,'var(--mut)','stroke-dasharray="6 4"')+lin(q,hm,'var(--s1)')+`<text class="b" x="${q.X(8)}" y="${q.Y(.665)}" text-anchor="end">Média histórica da época</text><text class="b" x="${q.X(6.4)}" y="${q.Y(.49)}" text-anchor="end">Repetir a última semana</text><text class="b" x="${q.X(8)}" y="${q.Y(.2)}" text-anchor="end">Modelo</text>`);
-  q.dica(hm.map(p=>p[0]),i=>`${i+1} sem. à frente<br>Modelo: <b>${hm[i][1].toLocaleString('pt-BR',{maximumFractionDigits:3})}</b><br>Última semana: ${hp[i][1].toLocaleString('pt-BR',{maximumFractionDigits:3})}<br>Média da época: ${hs[i][1].toLocaleString('pt-BR',{maximumFractionDigits:3})}`);
-  const c=J.calibracao,p5=[0,.25,.5,.75,1];q=quadro($('cal'),{h:290,x0:0,x1:1,y1:1,yt:p5,fmt:v=>pc(v),xt:p5.map(v=>[v,pc(v)]),mr:22,rot:'Chance prevista contra frequência observada'});
-  q.pinta(lin(q,[[0,0],[1,1]],'var(--mut)','stroke-dasharray="6 4"')+lin(q,c.map(x=>[x.previsto,x.observado]),'var(--s1)')+c.map(x=>`<circle cx="${q.X(x.previsto)}" cy="${q.Y(x.observado)}" r="6" fill="var(--s1)" stroke="var(--mist)" stroke-width="2"/>`).join(''));
-  q.dica(c.map(x=>x.previsto),i=>`Previsto: ${pc(c[i].previsto)}<br>Observado: <b>${pc(c[i].observado)}</b><br>${n0(c[i].n)} previsões`);
-  const e=J.decisao,D=k=>e.map(x=>[x.limiar,x[k]<0?null:x[k]]);q=quadro($('dec'),{h:290,x0:.05,x1:.6,y1:.18,fmt:d2,ml:44,mr:22,xt:[.1,.2,.3,.4,.5,.6].map(v=>[v,pc(v)]),rot:'Benefício líquido do modelo, da regra atual e de agir sempre'});
-  q.pinta(lin(q,D('sempre'),'var(--mut)')+lin(q,D('regra'),'var(--mut)','stroke-dasharray="6 4"')+lin(q,D('modelo'),'var(--s1)')+`<text class="b" x="${q.X(.36)}" y="${q.Y(.14)}">Modelo</text><text class="b" x="${q.X(.42)}" y="${q.Y(.062)}" text-anchor="end">Agir se já passou do limite</text><text class="b" x="${q.X(.165)}" y="${q.Y(.02)}">Agir sempre</text>`);
-  q.dica(e.map(x=>x.limiar),i=>`Agir a partir de ${pc(e[i].limiar)}<br>Modelo: <b>${e[i].modelo.toLocaleString('pt-BR',{maximumFractionDigits:3})}</b><br>Já passou: ${e[i].regra.toLocaleString('pt-BR',{maximumFractionDigits:3})}<br>Sempre: ${e[i].sempre.toLocaleString('pt-BR',{maximumFractionDigits:3})}`);
-  const a=J.alerta.find(x=>x.recorte==='abaixo_do_limite'&&x.metodo==='modelo'),sg=J.ganho.filter(x=>x.recorte==='uf'&&x.ic_inf<=0).map(x=>J.ufs[x.valor].nome),r=J.resultado.find(x=>x.modelo==='calibrado');
-  $('falha').innerHTML=`<p><b>${pc(a.sensibilidade)}</b> é a parte das ${n0(a.eventos)} viradas que ele antecipou: semanas em que o estado estava abaixo do limite e passou dele quatro semanas depois. Com alerta a partir de 50% de chance, ele perde a maioria.</p><p><b>${pc(a.vpp)}</b> desses alertas antecipados se confirmaram. O resto foi alarme falso.</p><p><b>${sg.length} estados</b> sem ganho comprovado: ${sg.join(', ')}.</p><p>A faixa de 80% cobriu <b>${pc(r.c80,1)}</b> dos casos e a de 95%, <b>${pc(r.c95,1)}</b>.</p>`;
+function cidade(){
+ const x=J.situacao.find(s=>s.doenca===doenca&&s.ibge===cid),s=SER[doenca][cid]??[],L=doenca==='dengue'?Object.fromEntries((LIM[cid]??[]).map(l=>[l.inicio,l])):{},f=doenca==='dengue'?(PRV[cid]??[]).filter(p=>p.metodo==='radar').sort((a,b)=>a.h-b.h):[],n=s.length,ult=s[n-1];
+ $('tc').textContent=`${x.nome}, ${x.uf}`;$('cid').value=cid;
+ $('lc').innerHTML=`Nível ${NV[x.nivel].toLowerCase()} na semana de ${dt(x.semana)}. ${n0(x.casos4)} casos estimados em quatro semanas${x.variacao==null?'':x.variacao>0?`, alta de ${pc(x.variacao)}`:`, queda de ${pc(-x.variacao)}`}.`;
+ $('kc').innerHTML=`<span class="k f" style="--c:color-mix(in srgb,var(--s1) 30%,transparent)">Registrados</span><span class="k" style="--c:var(--s1)">Estimados</span>`+(f.length?`<span class="k d" style="--c:var(--s2)">Limite endêmico</span><span class="k" style="--c:var(--s2)">Previsão, com faixa de 80%</span>`:'');
+ const T=s.map((r,i)=>r.inicio),fim=n-1+(f.length?4:0);f.forEach(p=>T.push(mais(ult.inicio,7*p.h)));
+ const xt=[];let um=-1;T.forEach((t,i)=>{const m=+t.slice(5,7)-1;if(m!==um){um=m;const w=$('ser').clientWidth;if(m%(w<560?6:3)===0)xt.push([i,MES[m]+(m===0?' '+t.slice(0,4):'')])}});
+ const mx=Math.max(5,...s.map(r=>Math.max(r.casos??0,r.casos_est??0)),...f.map(p=>p['q0.9']))*1.05,q=quadro($('ser'),{h:330,x0:0,x1:fim,y1:mx,xt,rot:`Casos semanais em ${x.nome}`});
+ const bw=Math.max(1,(q.X(1)-q.X(0))*.7),lm=T.map((t,i)=>[i,L[t]&&L[t].limite<=mx?L[t].limite:null]);
+ q.pinta(s.map((r,i)=>r.casos?`<rect x="${(q.X(i)-bw/2).toFixed(1)}" y="${q.Y(r.casos).toFixed(1)}" width="${bw.toFixed(1)}" height="${(q.Y(0)-q.Y(r.casos)).toFixed(1)}" fill="color-mix(in srgb,var(--s1) 30%,transparent)"/>`:'').join('')+(f.length?area(q,[[n-1,ult.casos_est,ult.casos_est],...f.map(p=>[n-1+p.h,p['q0.1'],p['q0.9']])],'color-mix(in srgb,var(--s2) 22%,transparent)')+lin(q,lm,'var(--s2)','stroke-dasharray="6 4"')+lin(q,[[n-1,ult.casos_est],...f.map(p=>[n-1+p.h,p['q0.5']])],'var(--s2)'):'')+lin(q,s.map((r,i)=>[i,r.casos_est]),'var(--s1)'));
+ q.dica(T.map((_,i)=>i),i=>i<n?`Semana de ${dt(T[i])}<br>Estimados: <b>${n0(s[i].casos_est)}</b><br>Registrados: ${n0(s[i].casos)}<br>Nível: ${NV[s[i].nivel]}${L[T[i]]?`<br>Limite: ${n0(L[T[i]].limite)}`:''}`:`Semana de ${dt(T[i])}<br>Previsto: <b>${n0(f[i-n]['q0.5'])}</b><br>80%: ${n0(f[i-n]['q0.1'])} a ${n0(f[i-n]['q0.9'])}${L[T[i]]?`<br>Limite: ${n0(L[T[i]].limite)}`:''}`);
+ const s2=s.slice(-52),m2=Math.max(2,...s2.map(r=>r.rt??0))*1.05,x2=[];um=-1;s2.forEach((r,i)=>{const m=+r.inicio.slice(5,7)-1;if(m!==um){um=m;if(m%3===0)x2.push([i,MES[m]])}});
+ const k=quadro($('rt'),{h:240,x0:0,x1:s2.length-1,y1:m2,xt:x2,fmt:v=>n1(v),ml:40,rot:`Rt em ${x.nome} no último ano`});k.pinta(lin(k,[[0,1],[s2.length-1,1]],'var(--mut)','stroke-dasharray="6 4"')+lin(k,s2.map((r,i)=>[i,r.rt]),'var(--s1)'));k.dica(s2.map((_,i)=>i),i=>`Semana de ${dt(s2[i].inicio)}<br>Rt: <b>${n1(s2[i].rt,2)}</b><br>Chance de estar acima de 1: ${pc(s2[i].p_rt1)}`);
+ $('prev').innerHTML=f.length?`<table class="lg"><thead><tr><th>Semana de</th><th>Previsto</th><th>Faixa de 80%</th></tr></thead><tbody>${f.map(p=>`<tr><td>${dt(mais(ult.inicio,7*p.h))}</td><td><b>${n0(p['q0.5'])}</b></td><td>${n0(p['q0.1'])} a ${n0(p['q0.9'])}</td></tr>`).join('')}</tbody></table><p class="n">${f[3].p_acima==null?'':`Chance de passar do limite endêmico na quarta semana: <b>${f[3].p_acima<.01?'menos de 1%':f[3].p_acima>.99?'mais de 99%':pc(f[3].p_acima)}</b>. `}O limite usa os cinco anos anteriores e sobe depois de epidemias, por isso pode divergir do nível de alerta da fonte. Registrada em ${dt(f[0].registrada_em)}, antes de a fonte publicar essas semanas.</p>`:`<p class="n">${doenca==='dengue'?'Sem previsão para esta cidade nesta rodada: falta a semana mais recente.':'A previsão existe só para dengue. Chikungunya tem história curta demais em muitas cidades.'}</p>`;
 }
-function nacional(){
-  const d=J.nacional,q=quadro($('nac'),{h:280,x0:2013.5,x1:2025.5,y1:10.6e6,xt:d.filter((x,i)=>i%($('nac').clientWidth<480?3:2)===0).map(x=>[x.ano,x.ano]),rot:'Casos notificados e prováveis por ano'}),w=(q.X(2015)-q.X(2014))*.38,b=(x,v,c)=>v==null?'':`<rect x="${x}" y="${q.Y(v)}" width="${w}" height="${q.Y(0)-q.Y(v)}" fill="${c}"/>`;
-  q.pinta(d.map(x=>b(q.X(x.ano)-w-1,x.provaveis,'var(--s1)')+b(q.X(x.ano)+1,x.notificados,'var(--mut)')).join(''));
-  q.dica(d.map(x=>x.ano),i=>`<b>${d[i].ano}</b><br>Prováveis: ${n0(d[i].provaveis)}<br>Notificados: ${n0(d[i].notificados)}`);
+function regioes(){
+ const R={};J.situacao.filter(x=>x.doenca===doenca).forEach(x=>(R[x.regiao]??=[]).push(x));
+ $('rg').innerHTML=Object.entries(R).map(([k,d])=>({k,d,a:d.reduce((s,x)=>s+x.casos4,0),b:d.reduce((s,x)=>s+x.antes4,0)})).sort((x,y)=>y.a-x.a).map(({k,d,a,b})=>{const c=[1,2,3,4].map(n=>d.filter(x=>x.nivel===n).length);return`<div><b>${k}</b><span class="bar" role="img" aria-label="${c.map((q,i)=>q+' '+NV[i+1].toLowerCase()).join(', ')}">${c.map((q,i)=>q?`<i style="flex:${q};--c:var(--n${i+1})"></i>`:'').join('')}</span><span>${kk(a)} casos, ${b>=10?vr(a/b-1):'poucos casos'}</span></div>`}).join('');
 }
-function auditoria(){
-  const q=J.qualidade,ok=q.filter(x=>x.situacao==='ok').length;$('t-q').textContent=`${ok} verificações aprovadas, ${q.length-ok} alertas à vista`;
-  $('ql').innerHTML=[...q].sort((a,b)=>(a.situacao==='ok')-(b.situacao==='ok')).map(x=>`<li><div class="m"><span>${E(x.regra)}</span><span class="st ${x.situacao}">${E(x.medida)}</span></div><p>${E(x.detalhe).replace(/\b\d{4,}\b/g,n=>n.length>4?nf.format(n):n)}.</p></li>`).join('');
-  $('src').innerHTML=J.fontes.map(f=>`<div><a href="${E(f.url)}"><b>${E(f.titulo)}</b></a><p>${E(f.uso)}. ${E(f.citacao)}.</p><code>commit ${f.commit.slice(0,10)}, SHA-256 ${f.sha256.slice(0,16)}…</code></div>`).join('');
+function saude(){
+ const q=J.verificacoes,c=k=>q.filter(x=>x.situacao===k).length,al=c('alerta')+c('falha'),ag=c('aguardando');$('ts').textContent=al?`Saúde do sistema: ${al} ${al>1?'pontos pedem':'ponto pede'} atenção`:'Saúde do sistema: tudo dentro do limite';
+ const o={falha:0,alerta:1,aguardando:2,ok:3};$('ql').innerHTML=[...q].sort((a,b)=>o[a.situacao]-o[b.situacao]).map(x=>`<li><div class="m"><span>${E(x.regra)}</span><span class="st ${x.situacao}">${E(x.medida)}</span></div><p>Limite: ${E(x.limite)}. ${E(x.acao)}.</p></li>`).join('');
+ $('lg').innerHTML=[...J.execucoes].reverse().slice(0,8).map(r=>`<tr><td>${new Date(r.rodada).toLocaleString('pt-BR',{timeZone:'America/Sao_Paulo',day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'})}</td><td>${r.consultas-r.falhas} de ${r.consultas}</td><td>${dc(r.ultima_semana)}</td><td>${r.alertas+r.falhas_criticas}</td></tr>`).join('');
+ const N={radar:'Radar',persistencia_sazonal:'Último valor e época',persistencia:'Repetir o último valor'},m=Math.max(...J.retroativo.map(r=>r.wis));$('cmp').innerHTML=J.retroativo.map(r=>`<div class="${r.metodo==='radar'?'me':''}"><span>${N[r.metodo]}</span><span><i style="width:${r.wis/m*70}%"></i>${n1(r.wis,3)}</span></div>`).join('');
+ const dias=(Date.now()-new Date(J.rodada.rodada))/864e5,mx=J.limites.semanas_sem_atualizar_dias;if(dias>mx){$('velho').hidden=false;$('velho').textContent=`Atenção: o monitor não atualiza há ${Math.floor(dias)} dias. O que você vê é da rodada de ${dt(J.rodada.rodada)}.`}
 }
-function tudo(){$('uf').value=uf;$('ano').value=ano;topo();serie();fan();munic();tabela()}
-const esc=u=>{uf=u;tudo()};
-$('uf').onchange=e=>esc(e.target.value);$('ano').onchange=e=>{ano=+e.target.value;tudo()};$('quando').oninput=fan;
-$('ant').onclick=()=>{$('quando').stepDown();fan()};$('prox').onclick=()=>{$('quando').stepUp();fan()};
-$('mapa').onclick=e=>{const u=e.target.dataset.u;if(u)esc(u)};$('tb').onclick=e=>{const u=e.target.dataset.u;if(u){esc(u);$('estado').scrollIntoView()}};
-$('esc').innerHTML='<span>Casos por 100 mil:</span>'+['até 100','100 a 300','300 a 1.000','1.000 a 3.000','acima de 3.000'].map((t,i)=>`<span><i style="background:${RAMPA[i]}"></i>${t}</span>`).join('')+'<span><i style="background:repeating-linear-gradient(45deg,#fff9 0 2px,#1d5c93 2px 6px)"></i>sem dado</span>';
-
-const TOTAL=1.62e6;let lidos=0;
-async function ler(u){const r=await fetch(u);if(!r.ok)throw Error(u+' '+r.status);const s=r.body.getReader(),p=[];for(;;){const{done,value}=await s.read();if(done)break;p.push(value);lidos+=value.length;$('load').firstElementChild.style.width=Math.min(100,lidos/TOTAL*100)+'%'}return new Blob(p).text()}
-const num=v=>v===''?null:+v;
+async function carrega(d){if(!SER[d])SER[d]=grupo(csv(await pega(`serie_${d}.csv`,base)))}
+function escolhas(){$('cid').innerHTML=lista().slice().sort((a,b)=>a.nome.localeCompare(b.nome,'pt')).map(x=>`<option value="${x.ibge}">${E(x.nome)}, ${x.uf}</option>`).join('')}
+function tudo(novo){const d=lista();if(novo||!d.some(x=>x.ibge===cid))cid=d[0].ibge;escolhas();topo();tabela();cidade();regioes()}
+const vai=i=>{cid=+i;topo();tabela();cidade();$('cidade').scrollIntoView()};
+$('doenca').onchange=async e=>{doenca=e.target.value;await carrega(doenca);tudo(true)};$('uf').onchange=e=>{uf=e.target.value;todas=false;tudo(true)};$('cid').onchange=e=>{cid=+e.target.value;topo();tabela();cidade()};
+$('tb').onclick=e=>{const i=e.target.dataset.i;if(i)vai(i)};$('mais').onclick=()=>{todas=!todas;tabela()};
+$('mapa').onclick=e=>{const i=e.target.dataset.i;if(i)vai(i)};$('mapa').onpointermove=e=>{const i=e.target.dataset?.i,t=$('mt');if(!i){t.hidden=true;return}const x=J.situacao.find(s=>s.doenca===doenca&&s.ibge===+i),r=$('mapa').getBoundingClientRect();t.innerHTML=`<b>${E(x.nome)}, ${x.uf}</b><br>${NV[x.nivel]}, ${n0(x.casos4)} casos<br>Variação: ${vr(x.variacao)}`;t.hidden=false;t.style.left=Math.min(r.width-t.offsetWidth,Math.max(0,e.clientX-r.left+12))+'px';t.style.top=(e.clientY-r.top+12)+'px'};$('mapa').onpointerleave=()=>$('mt').hidden=true;
+$('esc').innerHTML=[1,2,3,4].map(lv).join('')+'<span>Círculo maior, mais casos</span>';
 (async()=>{try{
-  const[a,b,c]=await Promise.all(['painel.json','semana.csv','previsao.csv'].map(f=>ler('dados/'+f)));J=JSON.parse(a);
-  b.trim().split('\n').slice(1).forEach(l=>{const v=l.split(',');(SE[v[0]]??=[]).push({inicio:v[1],ano:+v[2],se:+v[3],casos:num(v[4]),esperado:num(v[5]),limite:num(v[6])})});
-  const o=new Set;c.trim().split('\n').slice(1).forEach(l=>{const v=l.split(',');o.add(v[1]);((PR[v[0]]??={})[v[1]]??=[]).push({h:+v[2],q:v.slice(3,10).map(Number),pe:+v[10],pa:num(v[11])})});OR=[...o].sort();
-  $('quando').max=OR.length-1;$('uf').innerHTML=Object.entries(J.ufs).sort((x,y)=>x[1].nome.localeCompare(y[1].nome,'pt')).map(([k,v])=>`<option value="${k}">${v.nome}</option>`).join('');
-  $('ano').innerHTML=[...new Set(J.uf_ano.map(x=>x.ano))].sort((x,y)=>y-x).map(x=>`<option>${x}</option>`).join('');
-  $('load').hidden=true;const des=()=>{tudo();prova();nacional()};auditoria();des();let L=innerWidth;addEventListener('resize',()=>{if(innerWidth!==L){L=innerWidth;des()}});document.fonts?.ready.then(des);
-}catch(e){$('load').hidden=true;$('achado').textContent='Os dados não carregaram. Recarregue a página ou abra o repositório no GitHub.';console.error(e)}})();
+ const local=JSON.parse(await pega('atual.json',LOC).catch(()=>'null'));let vivo=null;try{vivo=JSON.parse(await pega('atual.json',RAW))}catch{}
+ if(vivo&&(!local||vivo.rodada.rodada>=local.rodada.rodada)){J=vivo;base=RAW}else J=local;if(!J)throw Error('sem dados');
+ MAPA=JSON.parse(await pega('mapa.json','dados/'));
+ const[,l,p]=await Promise.all([carrega('dengue'),pega('limite_dengue.csv',base),pega(`previsoes/${J.rodada.origem_previsao}.csv`,base)]);LIM=grupo(csv(l));PRV=grupo(csv(p));
+ $('uf').innerHTML='<option value="">Todos</option>'+[...new Set(J.situacao.map(x=>x.uf))].sort((a,b)=>J.ufs[a].localeCompare(J.ufs[b],'pt')).map(u=>`<option value="${u}">${J.ufs[u]}</option>`).join('');
+ saude();tudo(true);let w=innerWidth;addEventListener('resize',()=>{if(innerWidth!==w){w=innerWidth;cidade()}});document.fonts?.ready.then(cidade);
+}catch(e){console.error(e);$('sub').textContent='Os dados não carregaram. Recarregue a página ou abra os arquivos no GitHub.'}})();
 }
 </script>
 </body>
