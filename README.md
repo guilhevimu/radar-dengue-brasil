@@ -2,7 +2,7 @@
 
 Painel e modelo de previsão da dengue nos estados brasileiros, feitos só com dados públicos e auditáveis do arquivo bruto ao gráfico.
 
-- **Painel:** `docs/index.html`, um site estático que lê os arquivos de `docs/dados/`
+- **Painel:** https://guilhevimu.github.io/radar-dengue-brasil/ (código em `docs/index.html`)
 - **Dados:** 1,9 milhão de registros por município e semana, de 2014 a 2024 (OpenDengue V1.4)
 - **Previsão:** 1 a 8 semanas à frente, por estado, com faixas de incerteza
 
