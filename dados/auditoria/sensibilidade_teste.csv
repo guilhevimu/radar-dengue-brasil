@@ -1,0 +1,5 @@
+analise,reducao,ic_inf,ic_sup
+Frente à persistência com passo sazonal,0.111121,0.0701712,0.152244
+"Idem, só 4 semanas à frente",0.12662,0.0888427,0.164774
+Sem as duas últimas semanas da base,0.364717,0.314771,0.410405
+Sem os seis estados com menos casos,0.411826,0.349902,0.468224
