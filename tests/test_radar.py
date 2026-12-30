@@ -82,3 +82,9 @@ def test_totais_do_painel_batem_com_o_mart():
 
 def test_contratos_sem_falha():
     assert (pd.read_csv(AUDITORIA / "qualidade.csv").situacao != "falha").all()
+
+
+def test_calculadora_usa_os_acertos_da_auditoria():
+    d = pd.read_csv(AUDITORIA / "alerta_teste.csv").query("recorte == 'abaixo_do_limite'").set_index("metodo"); h = (RAIZ / "docs" / "index.html").read_text(encoding="utf-8")
+    c = [f"{round(d.vpp[m] * d.alertas[m])}/{d.alertas[m]}" for m in ("modelo", "persistencia")]
+    assert f"ACERTO=[{c[0]},{c[1]}]" in h and round(d.sensibilidade["modelo"] * d.eventos["modelo"]) == 58

@@ -14,6 +14,17 @@ Monitoramento de dengue e chikungunya em 155 cidades, atualizado duas vezes por 
 
 **Na sala de vigilância:** o botão "Modo mural" ocupa a tela inteira e percorre as 12 cidades mais urgentes. **Para compartilhar:** cada cidade tem endereço próprio, como [João Pessoa](https://guilhevimu.github.io/radar-dengue-brasil/#cidade-2507507).
 
+
+## O que isso rende
+
+| Decisão | Radar | Repetir a última semana |
+|---|---|---|
+| Alertas seguidos de passagem do limite endêmico | 58 de 97 (60%) | 69 de 278 (25%) |
+| Alertas perdidos para cada um certo | 0,7 | 3,0 |
+| Passagens antecipadas, de 189 | 58 | 69 |
+
+Menos ação desperdiçada, com um preço claro: ele antecipa um pouco menos. O painel tem uma [calculadora de retorno](https://guilhevimu.github.io/radar-dengue-brasil/#valor) que junta esses acertos ao custo por caso e mostra quantos casos uma ação precisa evitar para se pagar. É cenário, não resultado obtido em campo.
+
 ## Para que serve
 
 | Você quer | Use |
