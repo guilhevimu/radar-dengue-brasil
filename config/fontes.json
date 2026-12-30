@@ -1,0 +1,38 @@
+{
+  "opendengue_espacial": {
+    "titulo": "OpenDengue V1.4, extrato de maior resolução espacial",
+    "repositorio": "OpenDengue/master-repo",
+    "commit": "86c2dbc23c152cc6f9adffde416686ea59dbf699",
+    "caminho": "data/releases/V1.4/Spatial_extract_V1_4.zip",
+    "sha256": "f6cfd286529680efe17bdef4beb67dc0cce0ca698368f96c35656c1d4083dbb3",
+    "uso": "Casos prováveis por município e semana, 2014 a 2024",
+    "citacao": "Clarke J et al. A global dataset of publicly available dengue case count data. Sci Data 2024;11:296. doi:10.1038/s41597-024-03120-7"
+  },
+  "opendengue_temporal": {
+    "titulo": "OpenDengue V1.4, extrato de maior resolução temporal",
+    "repositorio": "OpenDengue/master-repo",
+    "commit": "86c2dbc23c152cc6f9adffde416686ea59dbf699",
+    "caminho": "data/releases/V1.4/Temporal_extract_V1_4.zip",
+    "sha256": "4849a7e7256a5d021dc38e89b60cc2a2e4af02786bbf8f0e7045dd831feca32f",
+    "uso": "Casos notificados no país por semana, 2014 a 2025",
+    "citacao": "Clarke J et al. A global dataset of publicly available dengue case count data. Sci Data 2024;11:296. doi:10.1038/s41597-024-03120-7"
+  },
+  "populacao": {
+    "titulo": "População municipal estimada, IBGE 2020",
+    "repositorio": "turicas/covid19-br",
+    "commit": "b5dfeb19a80c8e0b58781e995e921c1ee4a7f55a",
+    "caminho": "covid19br/data/populacao-por-municipio-2020.csv",
+    "sha256": "cb816411c32f913a46f9a26510dbfc86c62e426ba667263c4eea6781878adb80",
+    "uso": "Denominador das taxas por 100 mil habitantes",
+    "citacao": "IBGE, estimativas de população 2020; dados tratados por Álvaro Justen e colaboradores, Brasil.IO (CC BY-SA 4.0)"
+  },
+  "malha": {
+    "titulo": "Limites das unidades da federação",
+    "repositorio": "giuliano-macedo/geodata-br-states",
+    "commit": "32d7169859c5dad3bd7ae4f2710733b96b02d40f",
+    "caminho": "geojson/br_states.json",
+    "sha256": "c35d7aa0a629cf0a45922fc10b8b9e5518abf14243a2d4a2e3f8a85a7585e65c",
+    "uso": "Mapa do painel",
+    "citacao": "Giuliano Oliveira de Macedo, geodata-br-states (MIT)"
+  }
+}
