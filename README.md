@@ -12,6 +12,8 @@ Monitoramento de dengue e chikungunya em 155 cidades, atualizado duas vezes por 
 | [Histórico](https://guilhevimu.github.io/radar-dengue-brasil/historico.html) | O modelo funciona? De onde vem cada número? |
 | [Documentação](https://guilhevimu.github.io/radar-dengue-brasil/documentacao.html) | Como é feito, como operar, por que foi feito assim? |
 
+**Na sala de vigilância:** o botão "Modo mural" ocupa a tela inteira e percorre as 12 cidades mais urgentes. **Para compartilhar:** cada cidade tem endereço próprio, como [João Pessoa](https://guilhevimu.github.io/radar-dengue-brasil/#cidade-2507507).
+
 ## Para que serve
 
 | Você quer | Use |
