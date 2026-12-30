@@ -34,3 +34,14 @@ Menor WIS médio em escala logarítmica no desenvolvimento, com cobertura do int
 
 ## O que este desenho não prova
 A base é consolidada. Em tempo real, os últimos números chegam incompletos e o desempenho seria pior. O teste é retrospectivo.
+
+## Emenda 1, antes de abrir o teste
+No desenvolvimento inteiro (2018 a 2021) o modelo sem calibração teve WIS de 0,2305 e o calibrado 0,2316. A calibração precisa de 52 semanas de erros anteriores, que faltam em parte de 2018. De 2019 a 2021, com histórico completo, a ordem se inverte: 0,2339 para o calibrado e 0,2354 para o modelo cru, com cobertura do intervalo de 80% de 79% contra 71%.
+
+Decisão: o modelo principal do teste é o **calibrado**. Isso altera a regra de escolha original, que usava o período inteiro e apontaria o modelo cru. Duas variantes de calibração por largura também foram tentadas no desenvolvimento; a diferença foi menor que 0,001 e elas foram descartadas. Os cinco candidatos registrados são publicados no teste, inclusive se o escolhido perder.
+
+## Regra de alerta, congelada junto
+- Limite endêmico: média mais 1,96 desvio-padrão de `log(1 + casos)` nas mesmas cinco semanas do ano (duas antes, duas depois), nos cinco anos anteriores do estado; no mínimo três anos e nunca abaixo de 10 casos.
+- Evento: casos da semana-alvo acima do limite, quatro semanas depois da origem.
+- Recorte mais difícil: só origens em que o estado ainda está abaixo do limite.
+- Comparação: probabilidade tirada da persistência e a regra "já está acima do limite".
