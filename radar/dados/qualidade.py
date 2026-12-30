@@ -1,7 +1,7 @@
 """Contratos de qualidade. 'falha' interrompe o pipeline; 'alerta' segue e aparece no painel."""
 from __future__ import annotations
 import pandas as pd
-from .base import AUDITORIA, ES_SEM_DADO_DESDE, FONTES, MARTS, UFS, gravar_csv, sha256
+from ..nucleo.base import AUDITORIA, ES_SEM_DADO_DESDE, FONTES, MARTS, UFS, gravar_csv, sha256
 from .baixar import caminho
 from .tratar import ler_brasil, municipios, populacao
 

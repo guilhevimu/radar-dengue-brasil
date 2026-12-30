@@ -4,7 +4,7 @@ import zipfile
 import numpy as np
 import pandas as pd
 from .baixar import caminho
-from .base import BRUTOS, ES_SEM_DADO_DESDE, MARTS, UFS, gravar_csv
+from ..nucleo.base import BRUTOS, ES_SEM_DADO_DESDE, MARTS, UFS, gravar_csv
 
 COLUNAS = ["adm_1_name", "adm_2_name", "ISO_A0", "IBGE_code", "calendar_start_date", "calendar_end_date",
            "Year", "dengue_total", "case_definition_standardised", "S_res", "T_res", "UUID"]

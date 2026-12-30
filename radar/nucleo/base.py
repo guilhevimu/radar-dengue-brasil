@@ -3,15 +3,17 @@ from __future__ import annotations
 import hashlib, json
 from pathlib import Path
 
-RAIZ = Path(__file__).resolve().parents[1]
+RAIZ = Path(__file__).resolve().parents[2]
 BRUTOS = RAIZ / "dados" / "brutos"
 MARTS = RAIZ / "dados" / "marts"
 AUDITORIA = RAIZ / "dados" / "auditoria"
 FONTES = json.loads((RAIZ / "config" / "fontes.json").read_text(encoding="utf8"))
 
-QUANTIS = (0.025, 0.1, 0.25, 0.5, 0.75, 0.9, 0.975)
-HORIZONTES = tuple(range(1, 9))
-SEMENTE = 2026
+MODELO = json.loads((RAIZ / "config" / "modelo.json").read_text(encoding="utf8"))
+
+QUANTIS = tuple(MODELO["quantis"])
+HORIZONTES = tuple(MODELO["horizontes"])
+SEMENTE = MODELO["semente"]
 # Espírito Santo adotou sistema próprio (e-SUS VS) em 2020 e sai da base.
 ES_SEM_DADO_DESDE = 2020
 

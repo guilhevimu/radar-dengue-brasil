@@ -1,0 +1,12 @@
+{
+  "quantis": [0.025, 0.1, 0.25, 0.5, 0.75, 0.9, 0.975],
+  "horizontes": [1, 2, 3, 4, 5, 6, 7, 8],
+  "semente": 2026,
+  "fases": {"desenvolvimento": [2018, 2021], "teste": [2022, 2024]},
+  "reajuste_semanas": 26,
+  "janela_calibracao_semanas": 52,
+  "gradiente": {"max_iter": 250, "learning_rate": 0.05, "max_leaf_nodes": 15, "min_samples_leaf": 150, "l2_regularization": 1.0},
+  "persistencia": {"memoria_semanas": 156},
+  "reamostragem": {"bloco_semanas": 13, "repeticoes": 2000},
+  "alerta": {"minimo_casos": 10, "desvios": 1.96, "anos_anteriores": 5, "minimo_anos": 3, "horizonte": 4}
+}

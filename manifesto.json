@@ -26,22 +26,36 @@
   }
  },
  "codigo": {
+  "config/fontes.json": "62cb961ede65c6a6879f5ca4252a28b6b9152b754fcd684a654fd4d9e9151e29",
+  "config/modelo.json": "e64bd2634fa595d8d78ab8d98e95c2795b301e9185837f6b23e8cef2ec94f45d",
   "dengue_br/__init__.py": "693e448b735dd1976f9890c0ddf6fb1787e3ee2f2b1e9141f93c08c4e25f9861",
   "dengue_br/__main__.py": "9df1e4734a9e94d92ce35abdf5f993eba6857bb9549398e260d2e28e3c02d93c",
   "dengue_br/dados.py": "f7ca85302c2b8ee099788a38461ab15adbfe0c10884908535f0ba35397c01bfb",
   "dengue_br/regua.py": "56cd35b6403ac9efc35cb9a1061c7fe9ad4e7a8d80d3794275296e9446ed53a8",
   "radar/__init__.py": "c95bbdd1d7f248e6348ddcb269ad92cccccea6aff32867d3d8827eebd0a8802d",
-  "radar/__main__.py": "eff8804a8fef0193536bd511b2e429f6018927f3a13454f81d5df4a553c94918",
-  "radar/alerta.py": "cba9abc1e9d8bd50702954ea5de1e7a12ba3b50aa0674e11668ac4a68213706f",
-  "radar/avaliacao.py": "aaf1e71e1fefee460461f4f13665431a8b017cd58424b24a14597e1f716c9b21",
-  "radar/baixar.py": "b24fe32601745ed8bafb8149f8c89be307937eb9b1dfbc434e1e756910cbb7b9",
-  "radar/base.py": "2b1a722cbcf391000910d315252e033e156bca1176f7eba60aea879141366592",
-  "radar/manifesto.py": "b5ab0b7f0a64f67f43943473a26f291f294d9d0cf3d4a6acca67095b3931f1ab",
-  "radar/previsao.py": "56ece53d2de7c3607345bc6ab72461fe847255c09df41f8dcb268e7095a57b3c",
-  "radar/publicar.py": "921fa611f2f4a7386c5163e1517f520ea1c53b72102cd51ed97e47b93ba39784",
-  "radar/qualidade.py": "675de66cb30ff1120e77b16d64d73e8455f21e46b198efd45d045c1ea8c34d07",
-  "radar/sensibilidade.py": "8f1d6a5a9d34012e71d06facbd84312bef7898b6816478e9348167582c7f5476",
-  "radar/tratar.py": "6cbedfefb389b087cf608c7a1ab5825e9c463bd5920acd8da7d7bdee5d9c9bfb"
+  "radar/__main__.py": "4a05ea1c37d470eaf0454b8270389e191738d5af0be689ee3badf25887220a12",
+  "radar/atributos/__init__.py": "cb5697842518d5b97c5c432a26382be129728df96bb72bbf24cc7defd7d1e6f8",
+  "radar/atributos/series.py": "5b9201841826d0ffdc46f8e880a9a67fef155a435465d590c2a3aeedc5522d19",
+  "radar/avaliacao/__init__.py": "68a8f68f494e9b20555cc1fbc278fbf89672aee58592e6060fbb5b2c7c1b4e78",
+  "radar/avaliacao/alerta.py": "b8b68ade6be86e752ca881dfe6c3ef86f29bd9b8d6240e667c5f640820b6a8ab",
+  "radar/avaliacao/intervalos.py": "3fe4be60197d20a147efe301b08c49277e3f104e736d6ccf907c11af82a0d863",
+  "radar/avaliacao/metricas.py": "eb2358459c28abdef6945471b40c27fb75e084e1a9ded6c3f601178efbde66ce",
+  "radar/avaliacao/sensibilidade.py": "50a37809a4f1972edf4e60b91d1f19ce7fa7dcdb52d51fac1980141123206156",
+  "radar/dados/__init__.py": "6d28a87e8d6804e4bf06c1039b0e0ab940002c0364947e8ad311ad040a6e97d8",
+  "radar/dados/baixar.py": "dd4fd98b51c69eece2d08b88b9896a37b236d25c28e2d4a2ae98518bcb45669f",
+  "radar/dados/qualidade.py": "652a01c878a955235a955c8efc877265695ebddc71c4fb4c7570a1e25c5fd6c9",
+  "radar/dados/tratar.py": "ac7c62e567540be53c64e66125fc6c243318437e88c6fcbd4cf7456442d3167c",
+  "radar/entrega/__init__.py": "6659e94b2567dd827df2459b848ed1780504812635acfd76999fe917e917223b",
+  "radar/entrega/manifesto.py": "24611d6f0446dc9c505bebe59fe929f0f583efdaffc921b4df01ef37786a8f6c",
+  "radar/entrega/publicar.py": "637195e8db8e6f06ac65134eabccdb37f395da75e7cc8625f9cb7aa7c6639ab2",
+  "radar/fluxos/__init__.py": "d116ad7ac758b8c0b471636509d4fb1010847a3be3722a9457a41af0eff93a75",
+  "radar/fluxos/estudo.py": "30b718b357293a9d985a2a06bc28ea85d9be5484af36b38f77a4bfe9da67263f",
+  "radar/modelos/__init__.py": "00850ed0e7246a7f61a1b1064c5e74b06fcf9b2d76f37d2953181f952bf86fef",
+  "radar/modelos/quantilico.py": "42729be394c34e035ce97b9bd8242de342c02a55b508633ad8c75cc18e1887aa",
+  "radar/modelos/referencias.py": "e5891e11e100c19656641a189e2128d8611ef59b887a4e196507d45165ee8e14",
+  "radar/monitoramento/__init__.py": "a5ef6d906ccb76d45ff71540c4286acbe604841b3f725ea4ca7d1da773e216fb",
+  "radar/nucleo/__init__.py": "be00f34a67e7c1fccf57aafeb015d571d644fbb7e6da10ab3b609667c63fc3e7",
+  "radar/nucleo/base.py": "713d01d0caff58d3a8cf2240b10d0e368db4e3fabf1c106b74202883134b13f6"
  },
  "ambiente": {
   "python": "3.13.18",
@@ -52,7 +66,7 @@
  },
  "arquivos": {
   "dados/marts/uf_semana.csv": {
-   "etapa": "radar/tratar.py",
+   "etapa": "radar/dados/tratar.py",
    "entradas": [
     "opendengue_espacial",
     "opendengue_temporal",
@@ -62,7 +76,7 @@
    "sha256": "2f05f5042b5af7469de9ba77e45d2864bdd2a9f04a24e88dbc6c2ef4ba0b94a8"
   },
   "dados/marts/uf_ano.csv": {
-   "etapa": "radar/tratar.py",
+   "etapa": "radar/dados/tratar.py",
    "entradas": [
     "opendengue_espacial",
     "opendengue_temporal",
@@ -72,7 +86,7 @@
    "sha256": "ab57f3a5245bf0e5ae1002d5181602698a2cd721b65b77a339fc641e891ad53d"
   },
   "dados/marts/municipio_ano_top.csv": {
-   "etapa": "radar/tratar.py",
+   "etapa": "radar/dados/tratar.py",
    "entradas": [
     "opendengue_espacial",
     "opendengue_temporal",
@@ -82,7 +96,7 @@
    "sha256": "f662413a8f71d82e12fbe108d0ff78380f9141d51e4cdf8cf6dcc6c202efa334"
   },
   "dados/marts/brasil_semana.csv": {
-   "etapa": "radar/tratar.py",
+   "etapa": "radar/dados/tratar.py",
    "entradas": [
     "opendengue_espacial",
     "opendengue_temporal",
@@ -92,7 +106,7 @@
    "sha256": "584e9e8fdb7dfd2e7a8e9a33574129cbb4d0711fa51b43f311f0591c1df1795c"
   },
   "dados/marts/limite_endemico.csv": {
-   "etapa": "radar/alerta.py",
+   "etapa": "radar/avaliacao/alerta.py",
    "entradas": [
     "dados/marts/uf_semana.csv"
    ],
@@ -100,7 +114,7 @@
    "sha256": "a8e947f5ac9a6e56c32984c04ebec106f2331ed20368245ec2a7fb7649797833"
   },
   "dados/auditoria/qualidade.csv": {
-   "etapa": "radar/qualidade.py",
+   "etapa": "radar/dados/qualidade.py",
    "entradas": [
     "opendengue_espacial",
     "opendengue_temporal",
@@ -110,7 +124,7 @@
    "sha256": "91745dbed405fa28a3f1720f11fd48bc69f6dbee996e5f50a1e5cebb4eda4701"
   },
   "dados/auditoria/resultado_desenvolvimento.csv": {
-   "etapa": "radar/previsao.py",
+   "etapa": "radar/fluxos/estudo.py",
    "entradas": [
     "dados/marts/uf_semana.csv"
    ],
@@ -118,7 +132,7 @@
    "sha256": "ad6eaf7c721009d6d12f12524cf2adc4d3b71779c29b2a6af5499c48a5e98753"
   },
   "dados/auditoria/resultado_desenvolvimento_horizonte.csv": {
-   "etapa": "radar/previsao.py",
+   "etapa": "radar/fluxos/estudo.py",
    "entradas": [
     "dados/marts/uf_semana.csv"
    ],
@@ -126,7 +140,7 @@
    "sha256": "0b845c6004db29bd0d29b178625ca9bcf157c67b2b15e89f79847cdbbdd02e29"
   },
   "dados/auditoria/resultado_teste.csv": {
-   "etapa": "radar/previsao.py",
+   "etapa": "radar/fluxos/estudo.py",
    "entradas": [
     "dados/marts/uf_semana.csv"
    ],
@@ -134,7 +148,7 @@
    "sha256": "a4fd3b9409c9eef42a077bf60fb639318636cd22ee4943d2cf1d88b200d86f7d"
   },
   "dados/auditoria/resultado_teste_horizonte.csv": {
-   "etapa": "radar/previsao.py",
+   "etapa": "radar/fluxos/estudo.py",
    "entradas": [
     "dados/marts/uf_semana.csv"
    ],
@@ -142,7 +156,7 @@
    "sha256": "b4c9a1e35a51565c6fa2260ab9cbcba423e8c1815bb74a6e9118c5058df11d30"
   },
   "dados/auditoria/alerta_desenvolvimento.csv": {
-   "etapa": "radar/alerta.py",
+   "etapa": "radar/avaliacao/alerta.py",
    "entradas": [
     "dados/marts/uf_semana.csv",
     "dados/marts/limite_endemico.csv"
@@ -151,7 +165,7 @@
    "sha256": "28c4306ad0752f050cb80ef45e65e6281ad0ad3a42a2750a0c9d58fd783d8810"
   },
   "dados/auditoria/decisao_desenvolvimento.csv": {
-   "etapa": "radar/alerta.py",
+   "etapa": "radar/avaliacao/alerta.py",
    "entradas": [
     "dados/marts/uf_semana.csv",
     "dados/marts/limite_endemico.csv"
@@ -160,7 +174,7 @@
    "sha256": "bce0e30c35364b7394ac9854d3c6f30bf33b73905fa186dca89ff557b8967076"
   },
   "dados/auditoria/calibracao_desenvolvimento.csv": {
-   "etapa": "radar/alerta.py",
+   "etapa": "radar/avaliacao/alerta.py",
    "entradas": [
     "dados/marts/uf_semana.csv",
     "dados/marts/limite_endemico.csv"
@@ -169,7 +183,7 @@
    "sha256": "c4b0e2f66b15cd31a8f7df77639e1e93fa1b624f814071842a23061af7925625"
   },
   "dados/auditoria/alerta_teste.csv": {
-   "etapa": "radar/alerta.py",
+   "etapa": "radar/avaliacao/alerta.py",
    "entradas": [
     "dados/marts/uf_semana.csv",
     "dados/marts/limite_endemico.csv"
@@ -178,7 +192,7 @@
    "sha256": "30a3589183c946a1d0df49e89854f6ba7a16b0d909f648a9839af51b936d6458"
   },
   "dados/auditoria/decisao_teste.csv": {
-   "etapa": "radar/alerta.py",
+   "etapa": "radar/avaliacao/alerta.py",
    "entradas": [
     "dados/marts/uf_semana.csv",
     "dados/marts/limite_endemico.csv"
@@ -187,7 +201,7 @@
    "sha256": "47f15cfd16d9aa0bca622455f8fbd8b7b34fa44cf98c55c33391792f98e75cdb"
   },
   "dados/auditoria/calibracao_teste.csv": {
-   "etapa": "radar/alerta.py",
+   "etapa": "radar/avaliacao/alerta.py",
    "entradas": [
     "dados/marts/uf_semana.csv",
     "dados/marts/limite_endemico.csv"
@@ -196,7 +210,7 @@
    "sha256": "d57a5e6cff1b954b892f240043002126d67337554ea09ae5b213c8e7e6c4f30c"
   },
   "dados/auditoria/ganho_teste.csv": {
-   "etapa": "radar/avaliacao.py",
+   "etapa": "radar/avaliacao/intervalos.py",
    "entradas": [
     "dados/marts/uf_semana.csv"
    ],
@@ -204,7 +218,7 @@
    "sha256": "f9e5ff9ae0720cceedb979c28b2c173833d126e7f5b9c1a4430c3c566bf28a7a"
   },
   "dados/auditoria/uf_teste.csv": {
-   "etapa": "radar/avaliacao.py",
+   "etapa": "radar/avaliacao/intervalos.py",
    "entradas": [
     "dados/marts/uf_semana.csv"
    ],
@@ -212,7 +226,7 @@
    "sha256": "b9f0f306a7f5dfdbb85c3d89df493047e02c8b370fe23e61d39e974ff9477840"
   },
   "dados/auditoria/sensibilidade_teste.csv": {
-   "etapa": "radar/sensibilidade.py",
+   "etapa": "radar/avaliacao/sensibilidade.py",
    "entradas": [
     "dados/marts/uf_semana.csv"
    ],
@@ -220,7 +234,7 @@
    "sha256": "22b678505d57449457a051293b8ef9609dbad84ae0d8fd2a95466968b625c0df"
   },
   "dados/benchmark/referencias.csv": {
-   "etapa": "radar/sensibilidade.py",
+   "etapa": "radar/avaliacao/sensibilidade.py",
    "entradas": [
     "dados/marts/uf_semana.csv"
    ],
@@ -228,7 +242,7 @@
    "sha256": "9d0e75820d6155a4fd01741d15d6f4fd790f2f3cb2bc438b29bad9055678553f"
   },
   "docs/dados/semana.csv": {
-   "etapa": "radar/publicar.py",
+   "etapa": "radar/entrega/publicar.py",
    "entradas": [
     "dados/marts",
     "dados/auditoria",
@@ -238,7 +252,7 @@
    "sha256": "f5dd533129b234af4e48054ee299a48c792c9d2c4637bcc4b3b273e9acbfc01b"
   },
   "docs/dados/previsao.csv": {
-   "etapa": "radar/publicar.py",
+   "etapa": "radar/entrega/publicar.py",
    "entradas": [
     "dados/marts",
     "dados/auditoria",
@@ -248,7 +262,7 @@
    "sha256": "51584e4de2b573483cc3d4c2ae6f1f2b831974084ca010899660ff1457ce48b8"
   },
   "docs/dados/painel.json": {
-   "etapa": "radar/publicar.py",
+   "etapa": "radar/entrega/publicar.py",
    "entradas": [
     "dados/marts",
     "dados/auditoria",

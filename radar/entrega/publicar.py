@@ -3,9 +3,9 @@ from __future__ import annotations
 import json, math
 import numpy as np
 import pandas as pd
-from .alerta import prob_acima
-from .baixar import caminho, url
-from .base import AUDITORIA, FONTES, MARTS, QUANTIS, RAIZ, SIGLAS, gravar_csv
+from ..avaliacao.alerta import prob_acima
+from ..dados.baixar import caminho
+from ..nucleo.base import AUDITORIA, FONTES, MARTS, QUANTIS, RAIZ, SIGLAS, gravar_csv
 
 DESTINO = RAIZ / "docs" / "dados"
 

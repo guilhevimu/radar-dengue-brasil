@@ -2,9 +2,10 @@
 from __future__ import annotations
 import numpy as np
 import pandas as pd
-from .avaliacao import reducao
-from .base import AUDITORIA, RAIZ, gravar_csv
-from .previsao import Q, climatologia, matriz, wis
+from .intervalos import reducao
+from ..nucleo.base import AUDITORIA, RAIZ, gravar_csv
+from ..atributos.series import climatologia, matriz
+from .metricas import Q, wis
 
 
 def executar() -> None:

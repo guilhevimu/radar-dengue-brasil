@@ -1,7 +1,7 @@
 """Baixa cada fonte no commit fixado e recusa qualquer arquivo com hash diferente."""
 from __future__ import annotations
 import urllib.request
-from .base import BRUTOS, FONTES, sha256
+from ..nucleo.base import BRUTOS, FONTES, sha256
 
 
 def url(f: dict) -> str:

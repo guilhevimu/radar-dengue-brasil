@@ -2,9 +2,9 @@
 from __future__ import annotations
 import numpy as np
 import pandas as pd
-from .base import AUDITORIA, RAIZ, SEMENTE, gravar_csv
+from ..nucleo.base import AUDITORIA, MODELO, RAIZ, SEMENTE, gravar_csv
 
-BLOCO, REPETICOES = 13, 2000
+BLOCO, REPETICOES = MODELO["reamostragem"]["bloco_semanas"], MODELO["reamostragem"]["repeticoes"]
 
 
 def reducao(S: pd.DataFrame, modelo: str = "calibrado", ref: str = "persistencia", metrica: str = "wis") -> tuple[float, float, float]:

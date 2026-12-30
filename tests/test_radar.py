@@ -2,9 +2,11 @@
 import numpy as np
 import pandas as pd
 import pytest
-from radar import alerta, avaliacao, previsao as pv
-from radar.base import MARTS, QUANTIS, RAIZ, AUDITORIA
-from radar.tratar import semana_epidemiologica
+from radar.atributos import series
+from radar.avaliacao import alerta, intervalos, metricas
+from radar.modelos import quantilico
+from radar.nucleo.base import MARTS, QUANTIS, RAIZ, AUDITORIA
+from radar.dados.tratar import semana_epidemiologica
 
 pytestmark = pytest.mark.filterwarnings("ignore::RuntimeWarning")
 
@@ -17,35 +19,35 @@ def test_semana_epidemiologica_datas_conhecidas():
 def test_wis_igual_a_perda_quantilica():
     r = np.random.default_rng(1); q = np.sort(r.normal(size=(500, 7)), axis=1); y = r.normal(size=500); t = np.array(QUANTIS)
     perda = 2 * np.where(y[:, None] >= q, t * (y[:, None] - q), (1 - t) * (q - y[:, None])).mean(1)
-    assert np.allclose(pv.wis(q, y), perda)
+    assert np.allclose(metricas.wis(q, y), perda)
 
 
 def test_variaveis_nao_enxergam_o_futuro():
     """Troca todo valor depois da origem por lixo; as variáveis da origem têm de ficar iguais."""
-    y, _, cal, lp = pv.matriz(); y, cal = y.iloc[:260], cal.iloc[:260]; t = 200
+    y, _, cal, lp = series.matriz(); y, cal = y.iloc[:260], cal.iloc[:260]; t = 200
     z = y.copy(); z.iloc[t + 1:] = 99.0
-    A, B = pv.variaveis(y, cal, lp), pv.variaveis(z, cal, lp)
+    A, B = series.variaveis(y, cal, lp), series.variaveis(z, cal, lp)
     cols = [c for c in A if c != "y1"]
     pd.testing.assert_frame_equal(A.loc[A.t <= t, cols], B.loc[B.t <= t, cols])
 
 
 def test_treino_so_usa_alvos_ja_observados(monkeypatch):
-    y, _, cal, lp = pv.matriz(); y, cal = y.iloc[:200], cal.iloc[:200]
+    y, _, cal, lp = series.matriz(); y, cal = y.iloc[:200], cal.iloc[:200]
     visto = {}
     class Falso:
         def __init__(self, **k): pass
         def fit(self, A, b): visto["n"], visto["max"] = len(b), np.nanmax(np.abs(b)); return self
-    monkeypatch.setattr(pv, "HistGradientBoostingRegressor", Falso)
+    monkeypatch.setattr(quantilico, "HistGradientBoostingRegressor", Falso)
     y.iloc[151:] = 1e6
-    pv.ajustar(pv.variaveis(y, cal, lp), corte=150)
+    quantilico.ajustar(series.variaveis(y, cal, lp), corte=150)
     assert visto["n"] > 0 and visto["max"] < 1e3
 
 
 def test_calibracao_nao_usa_erro_futuro():
     P = pd.read_pickle(p) if (p := RAIZ / "dados" / "brutos" / "previsoes_teste.pkl").exists() else pytest.skip("requer `python -m radar prever`")
-    P = P[P.t < P.t.min() + 70].reset_index(drop=True); c = [f"modelo_{q}" for q in pv.Q]; corte = P.t.min() + 60
+    P = P[P.t < P.t.min() + 70].reset_index(drop=True); c = [f"modelo_{q}" for q in quantilico.Q]; corte = P.t.min() + 60
     R = P.copy(); R.loc[R.t + R.h > corte, "y1"] = 99.0
-    a, b = pv.calibrar(P, c), pv.calibrar(R, c); m = (P.t <= corte).to_numpy()
+    a, b = quantilico.calibrar(P, c), quantilico.calibrar(R, c); m = (P.t <= corte).to_numpy()
     assert np.array_equal(a[m], b[m])
 
 
@@ -63,7 +65,7 @@ def test_probabilidade_acima():
 
 def test_reducao_nula_quando_modelos_sao_iguais():
     d = pd.DataFrame({"t": np.repeat(np.arange(60), 2), "modelo": ["calibrado", "persistencia"] * 60, "wis": np.repeat(np.arange(1, 61), 2)})
-    assert avaliacao.reducao(d) == (0, 0, 0)
+    assert intervalos.reducao(d) == (0, 0, 0)
 
 
 def test_espirito_santo_fica_sem_dado_e_nao_zero():

@@ -4,10 +4,11 @@ import sys
 import numpy as np
 import pandas as pd
 from scipy.stats import norm, rankdata
-from .base import AUDITORIA, MARTS, QUANTIS, RAIZ, gravar_csv
+from ..nucleo.base import AUDITORIA, MARTS, MODELO, QUANTIS, RAIZ, gravar_csv
 
 Z = norm.ppf(QUANTIS)
-MIN_CASOS = 10
+PAR = MODELO["alerta"]
+MIN_CASOS = PAR["minimo_casos"]
 LIMIARES = np.round(np.arange(0.05, 0.65, 0.05), 2)
 
 
@@ -17,11 +18,11 @@ def limite_endemico(us: pd.DataFrame) -> pd.DataFrame:
         y, ano, se = np.log1p(g.casos.to_numpy()), g.ano.to_numpy(), g.se.to_numpy()
         for a, s, ini in zip(ano, se, g.inicio):
             d = np.abs(se - s); d = np.minimum(d, 52 - np.minimum(d, 52))
-            ok = (ano < a) & (ano >= a - 5) & (d <= 2) & ~np.isnan(y)
-            if len(np.unique(ano[ok])) < 3:
+            ok = (ano < a) & (ano >= a - PAR["anos_anteriores"]) & (d <= 2) & ~np.isnan(y)
+            if len(np.unique(ano[ok])) < PAR["minimo_anos"]:
                 linhas.append((uf, ini, np.nan, np.nan)); continue
             m, dp = y[ok].mean(), y[ok].std(ddof=1)
-            linhas.append((uf, ini, np.expm1(m), max(np.expm1(m + 1.96 * dp), MIN_CASOS)))
+            linhas.append((uf, ini, np.expm1(m), max(np.expm1(m + PAR["desvios"] * dp), MIN_CASOS)))
     return pd.DataFrame(linhas, columns=["uf", "inicio", "esperado", "limite"])
 
 
@@ -45,7 +46,7 @@ def auc(p: np.ndarray, e: np.ndarray) -> float:
     return float((rankdata(p)[e].sum() - n1 * (n1 + 1) / 2) / (n1 * n0)) if n1 and n0 else float("nan")
 
 
-def tabela(P: pd.DataFrame, h: int = 4, modelo: str = "calibrado") -> pd.DataFrame:
+def tabela(P: pd.DataFrame, h: int = PAR["horizonte"], modelo: str = "calibrado") -> pd.DataFrame:
     us = pd.read_csv(MARTS / "uf_semana.csv", parse_dates=["inicio"])
     lim = pd.read_csv(MARTS / "limite_endemico.csv", parse_dates=["inicio"]).set_index(["uf", "inicio"]).limite
     d = P[(P.h == h) & P.y1.notna()].copy()

@@ -4,8 +4,8 @@ import numpy as np
 import pandas as pd
 import pytest
 import dengue_br as db
-from radar import previsao as pv
-from radar.base import AUDITORIA, RAIZ
+from radar.avaliacao import metricas
+from radar.nucleo.base import AUDITORIA, RAIZ
 
 sys.path.insert(0, str(RAIZ / "exemplos"))
 import primeira_previsao as ex
@@ -13,7 +13,7 @@ import primeira_previsao as ex
 
 def test_wis_igual_ao_do_pipeline():
     r = np.random.default_rng(3); q, y = np.sort(r.normal(size=(400, 7)), axis=1), r.normal(size=400)
-    assert np.allclose(db.wis(q, y), pv.wis(q, y))
+    assert np.allclose(db.wis(q, y), metricas.wis(q, y))
 
 
 def test_referencias_batem_com_o_resultado_publicado():
