@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Radar Dengue: documentação</title>
+<meta name="claude:search" content="Documentação do Radar Dengue Brasil, em português: arquitetura em camadas, os dois fluxos de dados, arquivos publicados, cartão do modelo, monitoramento, operação, decisões e limites. Traz um diagrama do caminho do dado e trechos de código para copiar. Também: manual técnico, arquitetura de projeto de IA.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1217);--ink:light-dark(#10131a,#eef1f5);--soft:light-dark(#4a5160,#b3bbc8);--line:light-dark(#d5dae2,#2c3440);--s1:light-dark(#1668ad,#338ced);--s2:light-dark(#c9202c,#eb6263);--mist:light-dark(#e9f1f8,#182230);--blue:#0b4f8a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Literata,Georgia,serif;overflow-x:clip}
+h1,h2,h3,p,ul,ol,dl,dd{margin:0;padding:0}h1,h2,h3{font-weight:600;line-height:1.12;text-wrap:balance}
+h2{font-size:clamp(27px,3.4vw,38px);letter-spacing:-.01em}h3{font-size:20px;margin-top:28px}
+.band{padding:clamp(36px,5vw,64px) max(4vw,16px)}.in{max-width:1240px;margin:auto}.mist{background:var(--mist)}
+p{max-width:70ch}.lead{color:var(--soft);margin-top:12px}a{color:inherit;text-underline-offset:3px}
+code{font:14px ui-monospace,Menlo,monospace;overflow-wrap:anywhere}pre{overflow-x:auto;background:light-dark(#10131a,#05070a);color:#eef1f5;padding:16px;margin:0;font:14px/1.6 ui-monospace,Menlo,monospace}
+.cp{position:relative;margin-top:14px}.cp button{position:absolute;right:8px;top:8px;background:#eef1f5;color:#10131a;border:0;font:600 14px Literata,serif;min-height:36px;padding:0 12px;cursor:pointer}.cp pre{padding-top:52px}
+:focus-visible{outline:3px solid var(--s2);outline-offset:2px}
+table{width:100%;border-collapse:collapse;margin-top:18px;font-size:16px}th{font-weight:400;color:var(--soft);font-size:14px;text-align:left;padding:8px 14px 8px 0}td{border-top:1px solid var(--line);padding:10px 14px 10px 0;vertical-align:top}.mist td{border-color:light-dark(#b9c6d4,#33404f)}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 56px;margin-top:22px}@media(max-width:820px){.g2{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){thead{display:none}tr{display:grid;padding-block:10px;border-top:1px solid var(--line)}td{border:0;padding:2px 0}td:first-child{font-weight:600}}
+</style>
+</head>
+<body>
+<style>.top{background:var(--blue);color:#fff;padding:0 max(4vw,16px) clamp(28px,4vw,48px)}nav{display:flex;flex-wrap:wrap;gap:0 22px;align-items:center;padding-block:10px;font-size:16px}nav b{margin-right:auto;font-size:19px}nav a{min-height:44px;display:flex;align-items:center}nav [aria-current]{text-decoration-thickness:3px;font-weight:600}
+h1{font-size:clamp(32px,4.6vw,50px);letter-spacing:-.015em;margin-top:18px;max-width:18em}.top p{margin-top:14px;font-size:18px}
+.flux{display:grid;gap:26px;margin-top:32px}.flux h2{font-size:20px;letter-spacing:0}.ln{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:26px;margin-top:10px}.ln div{background:#fff;color:#10131a;padding:14px;position:relative;font-size:15px;line-height:1.4}.ln b{display:block;font-size:17px}.ln div+div::before{content:"";position:absolute;left:-20px;top:50%;width:14px;height:14px;border:solid #fff;border-width:3px 3px 0 0;transform:translateY(-50%) rotate(45deg) scale(.8)}.ln.b div{background:#ffdfe1}
+@media(max-width:820px){nav b{width:100%}.ln{grid-template-columns:minmax(0,1fr)}.ln div+div::before{left:50%;top:-20px;transform:rotate(135deg) scale(.8)}}
+.toc{display:flex;gap:22px;overflow-x:auto;padding:10px max(4vw,16px);background:var(--mist);font-size:16px}.toc a{flex:none;min-height:44px;display:flex;align-items:center}@media(min-width:900px){.toc{position:sticky;top:0;z-index:2}}</style>
+<header class="top"><div class="in"><nav aria-label="Páginas"><b>Radar Dengue Brasil</b><a href="index.html">Agora</a><a href="historico.html">Histórico</a><a href="documentacao.html" aria-current="page">Documentação</a><a href="https://github.com/guilhevimu/radar-dengue-brasil">GitHub</a></nav>
+<h1>Como o Radar funciona, do dado bruto ao alerta</h1><p>Um fluxo prova que o modelo funciona. O outro acompanha o que acontece agora. Os dois usam o mesmo código e nunca misturam números.</p>
+<div class="flux"><div><h2>Estudo, sob demanda</h2><div class="ln"><div><b>OpenDengue</b>Versão fixa, conferida por hash</div><div><b>12 contratos</b>Falha crítica interrompe tudo</div><div><b>Treino móvel</b>Sem olhar o futuro</div><div><b>Teste congelado</b>2022 a 2024, 27 estados</div><div><b>Página Histórico</b>Com manifesto de cada arquivo</div></div></div>
+<div><h2>Monitor, terça e sexta</h2><div class="ln b"><div><b>InfoDengue</b>155 cidades, dengue e chikungunya</div><div><b>Contrato de formato</b>Uma falha não derruba as outras</div><div><b>Previsão registrada</b>Quatro semanas, nunca reescrita</div><div><b>8 verificações</b>Coleta, dado e modelo</div><div><b>Página Agora</b>Avisa se parar de atualizar</div></div></div></div></div></header>
+<div class="toc" role="navigation" aria-label="Nesta página"><a href="#usar">Usar os dados</a><a href="#camadas">Arquitetura</a><a href="#modelo">Modelo</a><a href="#monitoramento">Monitoramento</a><a href="#decisoes">Decisões</a><a href="#limites">Limites</a></div>
+<main>
+<section class="band" id="usar"><div class="in"><h2>Usar os dados</h2><p class="lead">Tudo é arquivo aberto, sem cadastro. Os endereços abaixo não mudam e trazem sempre a última rodada.</p>
+<table><thead><tr><th>Arquivo</th><th>O que traz</th><th>Atualiza</th></tr></thead><tbody id="arq"></tbody></table>
+<div class="g2"><div><h3>Python</h3><div class="cp"><button>Copiar</button><pre>pip install git+https://github.com/guilhevimu/radar-dengue-brasil
+
+import dengue_br as db
+casos = db.casos("PB")          # estados, 2014 a 2024
+placar = db.avaliar(previsao)   # compara o seu modelo</pre></div></div>
+<div><h3>R, dado ao vivo</h3><div class="cp"><button>Copiar</button><pre>u &lt;- "https://raw.githubusercontent.com/guilhevimu/radar-dengue-brasil/main/docs/dados/monitor/serie_dengue.csv"
+d &lt;- read.csv(u)
+subset(d, ibge == 2507507)      # João Pessoa</pre></div></div></div></div></section>
+
+<section class="band mist" id="camadas"><div class="in"><h2>Oito camadas, cada uma com um trabalho</h2><p class="lead">Uma camada só usa as que estão abaixo dela, e um teste automático falha se alguém furar a regra. Trocar o modelo não mexe na coleta; trocar a fonte não mexe na avaliação.</p>
+<style>.cam{display:grid;margin-top:24px;gap:3px}.cam div{display:grid;grid-template-columns:11em 1fr;gap:4px 20px;background:var(--bg);padding:12px 16px}.cam div:first-child{background:var(--blue);color:#fff}.cam b{font-size:18px}@media(max-width:560px){.cam div{grid-template-columns:1fr}}</style>
+<div class="cam"><div><b>fluxos</b><span>Orquestra. A única que junta as outras.</span></div><div><b>entrega</b><span>Arquivos do painel e manifesto com hash.</span></div><div><b>monitoramento</b><span>Situação, previsão registrada e saúde do sistema.</span></div><div><b>avaliacao</b><span>Métricas, intervalos, alerta e sensibilidade.</span></div><div><b>modelos</b><span>Modelo quantílico e regras simples de referência.</span></div><div><b>atributos</b><span>Variáveis calculadas sem olhar o futuro.</span></div><div><b>dados</b><span>Baixar, tratar, verificar e coletar ao vivo.</span></div><div><b>nucleo</b><span>Configuração e utilidades.</span></div></div>
+<p style="margin-top:18px">Parâmetros, fontes, cidades e limites de alerta ficam em <code>config/</code>, fora do código. Detalhes em <a href="https://github.com/guilhevimu/radar-dengue-brasil/blob/main/docs/ARQUITETURA.md">ARQUITETURA.md</a>.</p></div></section>
+
+<section class="band" id="modelo"><div class="in"><h2>Cartão do modelo</h2>
+<table><tbody><tr><td>Para quê</td><td>Prever casos de dengue poucas semanas à frente, com faixa de incerteza. Pesquisa e demonstração.</td></tr><tr><td>Para que não serve</td><td>Decisão clínica, diagnóstico ou substituir a vigilância oficial.</td></tr><tr><td>Método</td><td>Sete regressões quantílicas com árvores de reforço de gradiente, treinadas com todas as séries juntas e calibradas pelos erros das 52 semanas anteriores.</td></tr><tr><td>Resultado nos estados</td><td>No teste de 2022 a 2024, erro 36% menor que repetir a última semana e 11% menor que a regra que conhece a época do ano.</td></tr><tr><td>Resultado nas cidades</td><td>Em simulação, na página <a href="index.html#saude">Agora</a>. A nota de previsões registradas ainda está sendo acumulada.</td></tr><tr><td>Principal fraqueza</td><td>Nos estados, antecipou só 31% das passagens para cima do limite com quatro semanas de antecedência.</td></tr></tbody></table>
+<p style="margin-top:18px"><a href="https://github.com/guilhevimu/radar-dengue-brasil/blob/main/docs/MODELO.md">Ficha completa</a>, <a href="https://github.com/guilhevimu/radar-dengue-brasil/blob/main/docs/PROTOCOLO.md">protocolo de avaliação</a> e <a href="https://github.com/guilhevimu/radar-dengue-brasil/blob/main/docs/DADOS.md">dicionário de dados</a>.</p></div></section>
+
+<section class="band mist" id="monitoramento"><div class="in"><h2>O que é vigiado e o que fazer</h2>
+<table><thead><tr><th>Verificação</th><th>Limite</th><th>Se der alerta</th></tr></thead><tbody id="ver"></tbody></table>
+<div class="g2"><div><h3>Se a rodada falhar</h3><p>Uma issue abre sozinha no GitHub. O painel segue no ar com a última rodada boa e, depois de nove dias, mostra uma faixa de aviso.</p></div><div><h3>Se a coleta vier pela metade</h3><p>Abaixo de 80% das respostas, nada é gravado. Acima disso, a cidade que falhou mantém o dado anterior.</p></div></div>
+<p style="margin-top:22px">Passo a passo em <a href="https://github.com/guilhevimu/radar-dengue-brasil/blob/main/docs/OPERACAO.md">OPERACAO.md</a>, com um ensaio que roda sem internet.</p></div></section>
+
+<section class="band" id="decisoes"><div class="in"><h2>Decisões e seus motivos</h2><table><thead><tr><th>Decisão</th><th>Motivo</th></tr></thead><tbody id="dec"></tbody></table></div></section>
+
+<section class="band mist" id="limites"><div class="in"><h2>Limites</h2><style>.lim{padding-left:1.1em;margin-top:18px;display:grid;gap:8px;max-width:75ch}</style><ul class="lim"><li>O monitor cobre 155 cidades, com 47% da população. Municípios pequenos ficam de fora.</li><li>As últimas semanas são estimativas da fonte e mudam.</li><li>Clima, sorotipo e vacinação não entram no modelo.</li><li>Os limites endêmicos das páginas Agora e Histórico usam fórmulas diferentes e não se comparam.</li><li>Para previsão da temporada inteira, use o <a href="https://mosqlimate.org">Mosqlimate</a>.</li></ul></div></section>
+</main>
+<style>footer{background:var(--blue);color:#fff}footer p+p{margin-top:10px;font-size:15px}</style>
+<footer class="band"><div class="in"><p>Radar Dengue Brasil, de Guilherme Vieira Muniz. Código sob licença MIT; dados sob as licenças das fontes.</p><p>Encontrou um erro? <a href="https://github.com/guilhevimu/radar-dengue-brasil/issues/new/choose">Abra uma issue</a>.</p></div></footer>
+<script>
+{
+const R='https://raw.githubusercontent.com/guilhevimu/radar-dengue-brasil/main/',D='https://github.com/guilhevimu/radar-dengue-brasil/blob/main/docs/decisoes/',T='https://github.com/guilhevimu/radar-dengue-brasil/tree/main/docs/dados/monitor/',m='docs/dados/monitor/';
+const A=[[R+m+'serie_dengue.csv','serie_dengue.csv','Casos, estimativa, Rt e nível por cidade, 104 semanas','Terça e sexta'],[R+m+'serie_chikungunya.csv','serie_chikungunya.csv','O mesmo, para chikungunya','Terça e sexta'],[R+m+'atual.json','atual.json','Situação de cada cidade, verificações e rodadas','Terça e sexta'],[T+'previsoes','previsoes/','Uma tabela por semana de origem, com sete quantis','Uma vez por semana de dado'],[T+'versoes','versoes/','O dado como estava em cada rodada','Terça e sexta'],[R+'dados/marts/uf_semana.csv','uf_semana.csv','Estados por semana, 2014 a 2024','Fixo']];
+document.getElementById('arq').innerHTML=A.map(a=>`<tr><td><a href="${a[0]}">${a[1]}</a></td><td>${a[2]}</td><td>${a[3]}</td></tr>`).join('');
+const V=[['Consultas respondidas','95%','Esperar a próxima rodada'],['Semana mais recente','21 dias, em cada doença','Conferir o site da fonte'],['Formato da resposta','nenhuma fora do contrato','Comparar as colunas'],['Cidades na mesma semana','até 5% atrasadas','Ver quais não atualizaram'],['Passado estável','variação de até 10%','Não comparar com meses anteriores'],['Faixa de 80%','cobrir entre 65% e 92%','Recalibrar'],['Contra a melhor regra simples, em simulação','erro menor','Preferir a regra simples'],['Contra a melhor regra simples, em previsões registradas','erro menor','Rever o modelo']];
+document.getElementById('ver').innerHTML=V.map(v=>`<tr>${v.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('');
+const C=[['0001-duas-fontes.md','Uma fonte para provar, outra para acompanhar','Quem prova precisa de dado parado; quem acompanha, de dado novo'],['0002-previsao-registrada.md','Previsão registrada não se reescreve','Só assim a nota futura é honesta'],['0003-regra-simples.md','Comparar com a melhor regra simples','A referência mais difícil muda com o lugar e a época'],['0004-limite-robusto.md','Limite endêmico robusto no monitor','Semanas quase sem registro em 2021 inflavam o limite'],['0005-zika-fora.md','Zika fora do painel','Na fonte, o dado parou em fevereiro de 2024'],['0006-sem-servidor.md','Sem servidor','Custo zero e nada para manter no ar']];
+document.getElementById('dec').innerHTML=C.map(c=>`<tr><td><a href="${D+c[0]}">${c[1]}</a></td><td>${c[2]}</td></tr>`).join('');
+document.querySelectorAll('.cp button').forEach(b=>b.onclick=async()=>{try{await navigator.clipboard.writeText(b.nextElementSibling.textContent);b.textContent='Copiado'}catch{b.textContent='Selecione o texto'}setTimeout(()=>b.textContent='Copiar',1800)});
+}
+</script>
+</body>
+</html>

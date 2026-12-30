@@ -18,3 +18,6 @@
 - Sem clima, sorotipo, vacinação ou mobilidade.
 - 2024 foi atípico em volume; a métrica em casos absolutos é dominada por ele.
 - A comparação com a regra sazonal mais dura foi feita depois de abrir o teste.
+
+## Uso ao vivo, por cidade
+O mesmo método é treinado a cada rodada com 155 cidades e prevê de 1 a 4 semanas, a partir dos casos estimados pelo InfoDengue. O desempenho em simulação e em previsões registradas fica em `docs/dados/monitor/atual.json`. A simulação usa séries já corrigidas pela fonte, então é otimista; por isso a nota que vale é a das previsões registradas.

@@ -1,8 +1,16 @@
 # Radar Dengue Brasil
 
-[English](README.en.md) · [Painel](https://guilhevimu.github.io/radar-dengue-brasil/) · [Dicionário de dados](docs/DADOS.md) · [Como contribuir](CONTRIBUTING.md)
+[English](README.en.md) · [Painel ao vivo](https://guilhevimu.github.io/radar-dengue-brasil/) · [Documentação](https://guilhevimu.github.io/radar-dengue-brasil/documentacao.html) · [Como contribuir](CONTRIBUTING.md)
 
-Dados semanais de dengue por estado, prontos para uso, e uma régua comum para saber se a sua previsão é boa. Sem cadastro e sem chave de acesso.
+![auditoria](https://github.com/guilhevimu/radar-dengue-brasil/actions/workflows/auditoria.yml/badge.svg) ![monitor](https://github.com/guilhevimu/radar-dengue-brasil/actions/workflows/monitor.yml/badge.svg)
+
+Monitoramento de dengue e chikungunya em 155 cidades, atualizado duas vezes por semana, com previsão registrada antes de o dado sair. Junto vêm os dados por estado e uma régua comum para saber se a sua previsão é boa. Sem cadastro e sem chave de acesso.
+
+| Página | Responde |
+|---|---|
+| [Agora](https://guilhevimu.github.io/radar-dengue-brasil/) | Onde olhar primeiro? O que vem nas próximas quatro semanas? O sistema está saudável? |
+| [Histórico](https://guilhevimu.github.io/radar-dengue-brasil/historico.html) | O modelo funciona? De onde vem cada número? |
+| [Documentação](https://guilhevimu.github.io/radar-dengue-brasil/documentacao.html) | Como é feito, como operar, por que foi feito assim? |
 
 ## Para que serve
 
@@ -102,19 +110,22 @@ Para abrir o painel: `python -m http.server -d docs`.
 ## Estrutura
 
 ```
-config/fontes.json     fontes fixadas por commit e hash
-dengue_br/             pacote instalável: dados e régua
-exemplos/              primeira previsão, para adaptar
-radar/                 baixar, tratar, qualidade, previsao, alerta, avaliacao, sensibilidade, publicar, manifesto
-dados/marts/           tabelas analíticas
-dados/auditoria/       qualidade e métricas
-dados/benchmark/       erro das referências, linha a linha
-docs/                  painel, protocolo e ficha do modelo
+config/            fontes, modelo, cidades e limites de alerta, fora do código
+radar/             oito camadas: nucleo, dados, atributos, modelos, avaliacao, monitoramento, entrega, fluxos
+dengue_br/         pacote instalável: dados e régua
+exemplos/          primeira previsão, para adaptar
+dados/             tabelas analíticas, auditoria e referências do teste
+docs/              páginas do painel e documentação
+docs/dados/monitor/  dado ao vivo, versões, previsões registradas e histórico de rodadas
+docs/decisoes/     o que foi decidido e por quê
+tests/             método, camadas, contrato da fonte e monitor
 ```
+
+Comece por [ARQUITETURA](docs/ARQUITETURA.md) e [OPERACAO](docs/OPERACAO.md).
 
 ## Limites
 
-A base é consolidada, então o desempenho em tempo real seria pior. Os estados vão até 28/12/2024: isto é um estudo retrospectivo, não um alerta em operação. O Espírito Santo fica sem dado desde 2020. Detalhes em `docs/MODELO.md`.
+A base é consolidada, então o desempenho em tempo real seria pior. O estudo por estado vai até 28/12/2024 e é retrospectivo; o monitor por cidade é atual, mas suas últimas semanas são estimativas da fonte. O Espírito Santo fica sem dado desde 2020. Detalhes em `docs/MODELO.md`.
 
 ## Fontes e licenças
 
@@ -122,6 +133,8 @@ Código sob licença MIT. Os dados seguem as licenças das fontes:
 
 - Clarke J, Lim A, Gupte P, Pigott DM, van Panhuis WG, Brady OJ. A global dataset of publicly available dengue case count data. *Sci Data* 2024;11:296. doi:10.1038/s41597-024-03120-7
 - OpenDengue, versão 1.4. doi:10.6084/m9.figshare.24259573
+- InfoDengue, Fiocruz e FGV, dados por município consultados pela API pública (info.dengue.mat.br)
+- Coordenadas dos municípios: kelvins/municipios-brasileiros (MIT)
 - IBGE, estimativas de população 2020, tratadas por Álvaro Justen e colaboradores (Brasil.IO, CC BY-SA 4.0)
 - Limites estaduais: giuliano-macedo/geodata-br-states (MIT)
 

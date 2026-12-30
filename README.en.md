@@ -1,8 +1,8 @@
 # Radar Dengue Brasil
 
-[Português](README.md) · [Dashboard](https://guilhevimu.github.io/radar-dengue-brasil/)
+[Português](README.md) · [Live dashboard](https://guilhevimu.github.io/radar-dengue-brasil/)
 
-Weekly dengue cases for every Brazilian state, ready to use, plus a common yardstick for short-term forecasts. No account, no API key.
+Dengue and chikungunya monitoring for 155 Brazilian cities, updated twice a week from InfoDengue, with forecasts recorded before the data come out. It also ships weekly cases for every state and a common yardstick for short-term forecasts. No account, no API key.
 
 ```bash
 pip install git+https://github.com/guilhevimu/radar-dengue-brasil
@@ -26,7 +26,8 @@ score = db.avaliar(forecast)    # your forecast against three references, on the
 | Persistence | 0.317 | 0% |
 
 **Know before you use**
-- State data end on 28 December 2024. This is a retrospective benchmark, not a live alert.
+- State data end on 28 December 2024 and serve the retrospective benchmark. Live data are by city, in `docs/dados/monitor/`.
+- `docs/dados/monitor/versoes/` keeps the data as they looked on each run, for real-time evaluation.
 - Espírito Santo is missing from 2020 on, when the state moved to its own reporting system. It is `NaN`, never zero.
 - Data are final revisions. Real-time performance would be worse.
 - The test set is public. Tune on data up to 2021 and report how many times you ran the test.
