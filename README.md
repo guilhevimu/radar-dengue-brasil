@@ -1,3 +1,5 @@
+<img src="docs/capa.svg" width="100%" alt="Radar Dengue Brasil: 6 em cada 10 alertas certos, contra 2,5 repetindo a última semana.">
+
 # Radar Dengue Brasil
 
 [English](README.en.md) · [Painel ao vivo](https://guilhevimu.github.io/radar-dengue-brasil/) · [Documentação](https://guilhevimu.github.io/radar-dengue-brasil/documentacao.html) · [Como contribuir](CONTRIBUTING.md)
